@@ -483,12 +483,12 @@ async function loadDist(){
     if(!d){const r=await fetch(`${API}?day=${dayKey}&score=${t}`).catch(()=>null);d=r&&r.ok?await r.json():{total:0}}
     // Until enough collectors have played today, show an estimated bell curve instead of a sparse chart.
     if((d.total||0)<MIN_REAL){
-      const pct=Math.round(100*normCdf((t-EST_MEAN)/EST_SD)),pts=[];
+      const pts=[];
       for(let x=0;x<=7000;x+=100)pts.push([x/7000*600,140-130*Math.exp(-(((x-EST_MEAN)/EST_SD)**2)/2)]);
       const at=Math.max(0,Math.min(100,t/70));
-      el.innerHTML=`<h3>How you stack up</h3><p>You'd beat about ${pct}% of collectors.</p>
+      el.innerHTML=`<h3>How you stack up</h3><p>Here's where ${t.toLocaleString('en-US')} lands on the curve.</p>
       <div class="curve"><svg viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="Bell curve of scores from 0 to 7,000 with your score marked"><path d="M0 140 L${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')} L600 140 Z"/></svg><b style="left:${at}%"><span>You</span></b></div>
-      <div class="ax"><span>0</span><span>3,500</span><span>7,000</span></div><small>Estimated curve until ${MIN_REAL} collectors have played today.</small>`;
+      <div class="ax"><span>0</span><span>3,500</span><span>7,000</span></div>`;
     }else{
     const mx=Math.max(...d.buckets),mine=Math.min(d.buckets.length-1,Math.floor(t/d.bucket));
     const pct=Math.round(100*d.below/(d.total-1));
