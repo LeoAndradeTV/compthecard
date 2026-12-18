@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comp the Card</title>
+<meta name="description" content="Seven trading cards a day. Guess what each one is worth today, from sports rookies to Pokémon, Magic and One Piece, graded and raw.">
+<meta property="og:title" content="Comp the Card">
+<meta property="og:description" content="Seven cards a day. Guess what each one is worth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fafafa,#0b0c0f);--ink:light-dark(#101114,#ecedf1);--mut:light-dark(#62656f,#8c909c);
+--line:light-dark(#e4e5e9,#1f2128);--stage:#0e0f13;--sl:rgba(255,255,255,.1);--sm:#9a9eab;
+--acc:#6d8bff;--t1:#6d8bff;--t2:#aebcff;--t3:#d9a45b;--t4:#e5534b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+
+/* header */
+header{background:var(--stage);color:#fff;border-bottom:1px solid var(--sl)}
+header .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-block:16px}
+.logo{font:600 18px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;display:flex;gap:12px;align-items:center}
+.logo i{width:12px;height:16px;border-radius:2px;background:#fff;box-shadow:5px -3px 0 -1px var(--acc)}
+.day{color:var(--sm);font-size:14px}
+.pips{margin-left:auto;display:flex;gap:5px}
+.pip{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.16)}
+.pip.now{background:#fff}
+.pip.t1{background:var(--t1)}.pip.t2{background:var(--t2)}.pip.t3{background:var(--t3)}.pip.t4{background:var(--t4)}
+
+/* stage */
+.stage{background:radial-gradient(ellipse 46% 62% at 27% 46%,rgba(120,135,190,.2),transparent 72%),var(--stage);color:#fff;padding-block:clamp(28px,4.5vw,64px)}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center}
+@media(max-width:760px){.stage .wrap{grid-template-columns:minmax(0,1fr)}.stage{background:radial-gradient(ellipse 80% 36% at 50% 24%,rgba(120,135,190,.2),transparent 72%),var(--stage)}}
+.show{display:flex;justify-content:center;align-items:center;min-height:clamp(380px,46vw,540px);position:relative}
+.floor{position:absolute;bottom:3%;left:50%;width:62%;height:22px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+
+/* slab + sleeve */
+.slab,.sleeve,.thumb{container-type:inline-size}
+.slab{position:relative;width:clamp(230px,29vw,310px);padding:11px 11px 15px;border-radius:12px;
+background:linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.12));
+border:1px solid rgba(255,255,255,.28);box-shadow:0 40px 70px -24px #000,inset 0 0 0 4px rgba(255,255,255,.04)}
+.lab{background:#f4f4f2;color:#14161f;border-radius:4px;padding:7px 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:11px;font:600 10px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.lab b{font:700 20px/1 "Inter Tight",sans-serif;grid-row:span 2;align-self:center;text-align:right}
+.lab b small{display:block;font:600 8.5px/1.3 Inter,sans-serif;color:#62656f}
+.lab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sleeve{position:relative;width:clamp(210px,26vw,280px);padding:6px;border-radius:8px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 70px -24px #000}
+
+/* cards */
+.card{position:relative;aspect-ratio:63/88;border-radius:4.5%/3.2%;overflow:hidden;color:#111;container-type:inline-size}
+.card .art{position:absolute;display:grid;place-items:center;overflow:hidden}
+.card .art svg{width:40%;height:auto;filter:brightness(0) invert(1);opacity:.82}
+.card.photo{background:#111}
+.card.photo.wide{aspect-ratio:88/63}
+.card.photo.noimg img{display:none}.card.photo.noimg::after{content:attr(data-name);position:absolute;inset:0;display:grid;place-items:center;padding:12%;text-align:center;color:#ddd;font-weight:600}.card.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+footer a{color:inherit}
+.card .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.14) 47%,transparent 60%);pointer-events:none}
+.sp{background:var(--c1);padding:5cqw}
+.sp .art{inset:5cqw 5cqw 25% 5cqw;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.22),transparent 62%),linear-gradient(165deg,var(--c2),var(--c1))}
+.sp .plate{position:absolute;left:5cqw;right:5cqw;bottom:5cqw;height:20%;background:var(--c3,#fff);display:flex;flex-direction:column;justify-content:center;padding:0 5cqw}
+.sp .plate b{font:800 8.4cqw/1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase}
+.sp .plate i{font:500 4.4cqw/1.3 Inter,sans-serif;font-style:normal;opacity:.7}
+.sp .yr{position:absolute;top:8cqw;left:8cqw;background:rgba(255,255,255,.92);font:700 4.6cqw/1 Archivo,sans-serif;padding:1.4cqw 2.2cqw;border-radius:1.2cqw}
+.pk{background:#e6c84a;padding:4.5cqw}
+.pk .in{position:absolute;inset:4.5cqw;border-radius:2cqw;background:linear-gradient(170deg,var(--c3),var(--c1))}
+.pk .top{position:absolute;top:6cqw;left:8cqw;right:8cqw;display:flex;justify-content:space-between;align-items:baseline;font:800 7.4cqw/1 Archivo,sans-serif}
+.pk .top small{font:800 5.2cqw/1 Archivo,sans-serif;color:#b3261e}
+.pk .art{left:9cqw;right:9cqw;top:15cqw;height:43%;border:1.4cqw solid #d9d9d9;border-color:#f1f1f1 #bdbdbd #a8a8a8 #e2e2e2;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.3),transparent 62%),linear-gradient(150deg,var(--c2),var(--c1))}
+.pk .tx{position:absolute;left:10cqw;right:10cqw;top:66%;display:grid;gap:3.2cqw}
+.pk .tx i{height:2.2cqw;border-radius:2cqw;background:rgba(0,0,0,.2)}
+.pk .tx i:nth-child(2){width:80%}.pk .tx i:nth-child(4){width:60%}
+.pk.full .art{inset:4.5cqw;height:auto;border:0}
+.pk.full .top{color:#fff;z-index:1;text-shadow:0 1px 2px #0008}
+.pk.full .top small{color:#fff}
+.pk.full .tx{display:none}
+.mg{background:#121212;padding:5cqw}
+.mg .in{position:absolute;inset:5cqw;border-radius:2.5cqw 2.5cqw 5cqw 5cqw;background:linear-gradient(170deg,var(--c3),var(--c1))}
+.mg .bar{position:absolute;left:8cqw;right:8cqw;height:8cqw;border-radius:2cqw;background:linear-gradient(#f1eee6,#cfc8b6);display:flex;align-items:center;padding:0 3cqw;font:700 5.2cqw/1 Georgia,serif;box-shadow:0 .6cqw 0 rgba(0,0,0,.3)}
+.mg .n1{top:8cqw}.mg .n2{top:62%}
+.mg .art{left:10cqw;right:10cqw;top:17.5cqw;height:43%;border:.8cqw solid #222;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.28),transparent 62%),linear-gradient(150deg,var(--c2),var(--c1))}
+.mg .tx{position:absolute;left:10cqw;right:10cqw;top:73%;bottom:9cqw;background:#efe9da;border-radius:1cqw;padding:3cqw;display:grid;gap:2.4cqw;align-content:start}
+.mg .tx i{height:2cqw;border-radius:2cqw;background:rgba(0,0,0,.22)}.mg .tx i:nth-child(2){width:70%}
+.op{background:#f4f4f2;padding:4cqw}
+.op .art{inset:4cqw;border-radius:2.5cqw;background:radial-gradient(circle at 55% 38%,rgba(255,255,255,.3),transparent 55%),linear-gradient(165deg,var(--c2),var(--c1))}
+.op .art svg{filter:none;opacity:1;width:46%}
+.op .art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px)}
+.op .cost{position:absolute;top:6cqw;left:6cqw;width:12cqw;height:12cqw;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:800 6.4cqw/1 Archivo,sans-serif;border:.8cqw solid #fff;z-index:1}
+.op .foot{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;height:19%;background:var(--c3);border-radius:0 0 2.5cqw 2.5cqw;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:3.5cqw;color:#fff}
+.op .foot b{font:800 7cqw/1 Archivo,sans-serif;font-stretch:90%;text-transform:uppercase}
+.op .foot i{font:500 4cqw/1.3 Inter,sans-serif;font-style:normal;opacity:.85}
+
+/* panel */
+.panel{max-width:540px}
+.tag{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--sm);margin-bottom:14px}
+.tag em{font-style:normal;color:#fff}
+.tag em+em::before,.tag em+span::before{content:"";display:inline-block;width:1px;height:11px;background:rgba(255,255,255,.25);margin-right:14px}
+.panel h2{font-size:clamp(32px,4.2vw,48px)}
+.meta{margin:12px 0 30px;color:var(--sm);font-size:16px}
+.ask{font-size:14px;color:var(--sm);margin:0 0 4px}
+.price{display:flex;align-items:baseline;gap:2px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:6px;margin-bottom:14px}
+.price span{font:600 clamp(36px,5vw,54px)/1.1 "Inter Tight",Inter,sans-serif;color:var(--sm)}
+.price input{all:unset;width:100%;color:#fff;font:600 clamp(36px,5vw,54px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price:focus-within{border-color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,255,255,.28)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.28)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;margin-top:-9px;box-shadow:0 0 0 5px rgba(255,255,255,.14)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.14)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--sm);margin:-6px 0 22px}
+.ticks button{all:unset;cursor:pointer;padding:6px 2px;min-width:30px;text-align:center}
+.ticks button:hover{color:#fff}
+.hints{border-top:1px solid var(--sl);padding:14px 0 4px;margin-bottom:20px}
+.hints ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px}
+.hints li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#fff}
+.hints li span{color:var(--sm);flex:none;width:52px}
+.hbtn{all:unset;cursor:pointer;font-size:14px;color:#fff;display:inline-flex;gap:8px;align-items:center;min-height:36px;border-bottom:1px solid rgba(255,255,255,.35)}
+.hbtn:hover{border-color:#fff}
+.hbtn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hbtn small{color:var(--sm);font-size:13px}
+.hints p{margin:0;font-size:13px;color:var(--sm)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:0;border-radius:8px;background:#fff;color:#0e0f13;font:600 16px/1 Inter,sans-serif;transition:background .15s}
+.go:hover{background:#dfe3f5}
+.ghost{min-height:50px;padding:0 22px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:500;font-size:16px}
+.ghost:hover{border-color:#fff}
+.max{margin-left:14px;font-size:14px;color:var(--sm)}
+.res .big{font:600 clamp(46px,6.4vw,72px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:2px 0 10px}
+.res .cmp{font-size:16px;color:var(--sm);margin-bottom:22px}
+.res .cmp b{color:#fff;font-weight:500}
+.meter{height:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:6px 0 10px}
+.meter i{display:block;height:100%;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ptsrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px;font-size:15px}
+.ptsrow b{font:600 26px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.ptsrow small{color:var(--sm);font-size:14px;margin-left:8px}
+.note{font-size:13px;color:var(--sm);margin-top:18px}
+
+/* end */
+.stage .wrap.fin{grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.5vw,40px)}
+.end{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-end;justify-content:space-between}
+.end h2{font-size:clamp(24px,3vw,30px);margin-top:10px;color:var(--sm);font-weight:500}
+.end .score{font:600 clamp(60px,9vw,96px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.end .score small{font-size:.26em;color:var(--sm);letter-spacing:0;font-weight:500}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.next{margin:12px 0 0;color:var(--sm);font-size:14px}
+.next b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);border-top:1px solid var(--sl);padding-top:clamp(20px,3vw,32px)}
+@media(max-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}}
+.thumb{max-width:118px;width:100%}
+.cell{display:grid;gap:8px;align-content:start;font-size:13px;color:var(--sm);line-height:1.4}
+.cell b{display:block;font:600 20px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.cell u{display:block;text-decoration:none;height:3px;width:100%;max-width:118px;background:rgba(255,255,255,.14)}
+.cell u i{display:block;height:100%}
+.learn{margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--sl);padding-top:clamp(20px,3vw,32px)}
+.learn h3{margin:0 0 6px;font:600 clamp(20px,2.4vw,24px)/1.2 "Inter Tight",Inter,sans-serif}
+.lrow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid var(--sl)}
+.lrow:last-child{border-bottom:0}
+.lhd{display:flex;gap:12px}
+.lhd span{color:var(--sm);font-variant-numeric:tabular-nums;width:1.2em;flex:none}
+.lhd b{display:block;font-weight:600}
+.lhd i{display:block;font-style:normal;color:var(--sm);font-size:14px;line-height:1.4;margin-top:2px}
+.lrow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lrow li{font-size:14px;line-height:1.5}
+.lrow li span{display:block;color:var(--sm);font-size:13px;margin-bottom:4px}
+.lrow li.seen span{color:var(--t1)}
+@media(max-width:900px){.lrow{grid-template-columns:minmax(0,1fr)}.lrow ol{grid-template-columns:minmax(0,1fr);gap:12px;padding-left:calc(1.2em + 12px)}}
+
+/* run list */
+.run{padding-block:clamp(32px,4.5vw,64px)}
+.run .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,6vw,80px)}
+@media(max-width:860px){.run .wrap{grid-template-columns:minmax(0,1fr)}}
+.run h3{font-size:20px;margin-bottom:16px}
+.rows{display:grid}
+.r{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px 12px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+.r .n{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.r .t{font-weight:500}
+.r .t small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.r .p{font:600 18px/1 "Inter Tight",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.r .bar{grid-column:2/4;height:2px;background:var(--line);overflow:hidden}
+.r .bar i{display:block;height:100%}
+.r.wait .t{color:var(--mut)}
+.how{font-size:15px}
+.how p{margin:0 0 12px;color:var(--mut)}
+.how ol{margin:0 0 18px;padding-left:18px;color:var(--mut)}
+.how li{margin-bottom:8px}
+.how .eg{display:grid;gap:9px;margin:6px 0 20px}
+.how .eg div{display:grid;grid-template-columns:100px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.how .eg span:nth-child(2){height:2px;background:var(--ink)}
+.how .eg b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-block:22px}
+.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="logo"><i></i>Comp the Card</div>
+  <div class="day" id="day"></div>
+  <div class="pips" id="pips" aria-label="Progress"></div>
+</div></header>
+
+<main>
+<section class="stage band"><div class="wrap" id="stage"></div></section>
+
+<section class="run band"><div class="wrap">
+  <div><h3 id="runTitle">Today's seven</h3><div class="rows" id="rows"></div></div>
+  <div class="how">
+    <h3>How scoring works</h3>
+    <ol>
+      <li>Guess what each card sells for today, in the grade or condition shown.</li>
+      <li>Each card is worth up to 1,000 points. Being off by a ratio matters, not by dollars, so a $50 card and a $50,000 card are equally hard.</li>
+      <li>Within 5% scores a bullseye. Off by 5x or more scores zero.</li>
+      <li>Each card has up to three hints: its story, how rare it is, then a nudge on price. They multiply that card's score by 0.75, then 0.5, then 0.25.</li>
+    </ol>
+    <div class="eg" id="eg"></div>
+    <p>Seven new cards every day at midnight Eastern, the same seven for every player.</p>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Prices are fair market values from <a href="https://hobbycardindex.com">Hobby Card Index</a>, based on recent sales, as of <span id="asof">the latest update</span>. Card images via Hobby Card Index. Hint facts are checked against published sources each night.</div></footer>
+
+<script src="data/days.js"></script>
+<script>
+{
+let POOL=[
+ {id:'s1',f:["It's from Mantle's second season in the majors, the same year as his famous 1952 Topps card.", "Bowman's 1952 cards are smaller and painted from photos. This one lives in the shadow of the Topps card, so it costs far less.", "A 1952 Topps Mantle in this grade costs hundreds of thousands. This Bowman, graded 7 out of 10, is closer to the price of a new car."],g:'sp',k:'Sports',name:'Mickey Mantle',team:'New York Yankees',set:'1952 Bowman',num:'#101',grade:'PSA 7',gl:'NM',v:285000,c:['#6b1d1d','#b89a5e','#f1eadb'],e:'baseball'},
+ {id:'s2',f:["The best-known basketball card ever made, and the one collectors treat as Jordan's rookie card.", "It isn't rare. Tens of thousands have been graded, but the red, white and blue borders chip easily, so high grades are tough.", "A perfect PSA 10 sells for six figures. Each grade down cuts the price sharply, and this is an 8."],g:'sp',k:'Sports',name:'Michael Jordan',team:'Chicago Bulls',set:'1986 Fleer',num:'#57',grade:'PSA 8',gl:'NM-MT',v:8500,c:['#a50f26','#274a9c','#fff'],e:'basketball'},
+ {id:'s3',f:["LeBron's most popular mainstream rookie card, from his first NBA season.", "This is the plain base version. The shiny Refractor versions of the same card are far rarer and cost many times more.", "It's a perfect 10, but plenty of copies have earned that grade. Think good used car, not house."],g:'sp',k:'Sports',name:'LeBron James',team:'Cleveland Cavaliers',set:'2003-04 Topps Chrome',num:'#111',grade:'PSA 10',gl:'Gem Mint',v:9800,c:['#5a1f32','#c99a2e','#fff'],e:'basketball'},
+ {id:'s4',f:["A main rookie card of baseball's two-way star, who pitches and hits at an elite level.", "It came from an ordinary retail set printed in big numbers, so ungraded copies are easy to find.", "Prices jumped after his 50 home run, 50 steal season in 2024. A gem mint copy still sells for a few hundred dollars."],g:'sp',k:'Sports',name:'Shohei Ohtani',team:'Los Angeles Angels',set:'2018 Topps Update',num:'#US1',grade:'PSA 10',gl:'Gem Mint',v:1100,c:['#9c0a22','#1a2b5c','#fff'],e:'baseball'},
+ {id:'s5',f:["A rookie card of the quarterback with seven Super Bowl wins, who was drafted 199th overall in 2000.", "This is his entry-level rookie from a widely printed set. His autographed Contenders rookie has sold for millions.", "Mint 9 copies are plentiful, but it's still a Brady rookie. Low four figures."],g:'sp',k:'Sports',name:'Tom Brady',team:'New England Patriots',set:'2000 Bowman',num:'#236',grade:'PSA 9',gl:'Mint',v:1700,c:['#0a2140','#a5182f','#fff'],e:'football'},
+ {id:'s6',f:["Prizm is the flagship modern football brand, and this is the base rookie of a three-time Super Bowl winner.", "It's the base version, not a colored parallel, and thousands of copies have graded a perfect 10.", "It sold for far more in the 2021 card boom and has cooled since. Still well into four figures."],g:'sp',k:'Sports',name:'Patrick Mahomes II',team:'Kansas City Chiefs',set:'2017 Panini Prizm',num:'#269',grade:'PSA 10',gl:'Gem Mint',v:2600,c:['#b5152d','#d99a1c','#fff'],e:'football'},
+ {id:'s7',f:["The base rookie of the 7-foot-4 French star taken first in the 2023 NBA draft.", "Modern base Prizm cards are printed in huge quantities. The money is in numbered color parallels and autographs.", "Ungraded, it costs about as much as dinner for two."],g:'sp',k:'Sports',name:'Victor Wembanyama',team:'San Antonio Spurs',set:'2023-24 Panini Prizm',num:'#136',raw:'Near Mint',v:75,c:['#1d1d1f','#9aa3ab','#fff'],e:'basketball'},
+ {id:'s8',f:["Card number 1 in Upper Deck's first ever set, and the defining card of its generation.", "It comes from the so-called junk wax era, when cards were massively overprinted. It is one of the most graded cards in history.", "Ungraded copies are easy to find for under $100."],g:'sp',k:'Sports',name:'Ken Griffey Jr.',team:'Seattle Mariners',set:'1989 Upper Deck',num:'#1',raw:'Near Mint',v:45,c:['#0c2c56','#0f6a6a','#fff'],e:'baseball'},
+ {id:'s9',f:["The rookie card of hockey's all-time points leader, in its Canadian O-Pee-Chee version.", "O-Pee-Chee is scarcer than the US Topps version, and rough cuts and poor centering make high grades rare.", "A PSA 10 sold for $3.75 million in 2021. A 7 is a mid grade, worth roughly a used car."],g:'sp',k:'Sports',name:'Wayne Gretzky',team:'Edmonton Oilers',set:'1979 O-Pee-Chee',num:'#18',grade:'PSA 7',gl:'NM',v:9500,c:['#0a2345','#c9521a','#fff'],e:'hockey'},
+ {id:'s10',f:["The base rookie of college basketball's all-time leading scorer, whose arrival brought record crowds to the WNBA.", "WNBA sets are printed in smaller numbers than NBA or NFL ones, but this is still the common base card.", "Her one-of-a-kind cards have sold for six figures. The graded base rookie sits in the hundreds."],g:'sp',k:'Sports',name:'Caitlin Clark',team:'Indiana Fever',set:'2024 Panini Prizm WNBA',num:'#22',grade:'PSA 10',gl:'Gem Mint',v:700,c:['#0a2c5c','#b8343a','#fff'],e:'basketball'},
+ {id:'s11',f:["The key rookie card of a three-time American League MVP.", "The set was overlooked in 2011, but it's still a mass-produced base card with thousands of gem mint copies.", "It peaked much higher around 2020. Today a perfect 10 sells in the high hundreds."],g:'sp',k:'Sports',name:'Mike Trout',team:'Los Angeles Angels',set:'2011 Topps Update',num:'#US175',grade:'PSA 10',gl:'Gem Mint',v:2400,c:['#9c0a22','#0c3263','#fff'],e:'baseball'},
+ {id:'p1',f:["The most iconic Pokémon card in the hobby, from the very first English print run in 1999.", "The small 1st Edition stamp marks the earliest and shortest print run. Most copies were played with by kids, so high grades are scarce.", "A perfect PSA 10 has sold for over $400,000. This is one grade lower, and costs roughly what a new car does."],g:'pk',k:'Pokémon',name:'Charizard',hp:'120 HP',set:'1999 Base Set 1st Edition',num:'#4/102',grade:'PSA 9',gl:'Mint',v:42000,c:['#c23f2a','#e8a04a','#efcf80'],e:'fire'},
+ {id:'p3',f:["The chase card of the 2023 set built around the original 151 Pokémon.", "It's a special illustration rare, found in only a small fraction of packs. But the set was printed heavily.", "A few hundred dollars, about what a game console costs."],g:'pk',k:'Pokémon',name:'Charizard ex',hp:'330 HP',set:'2023 Scarlet & Violet 151',num:'#199/165',raw:'Near Mint',v:110,c:['#8f2620','#e0a94e','#efcf80'],e:'fire',full:1},
+ {id:'p4',f:["The most wanted card in Prismatic Evolutions, the Eevee-themed set that sold out everywhere in early 2025.", "The odds are brutal, estimated at worse than one in a thousand packs.", "One of the priciest modern cards you can pull straight from a pack. Close to four figures."],g:'pk',k:'Pokémon',name:'Umbreon ex',hp:'280 HP',set:'2025 Prismatic Evolutions',num:'#161/131',raw:'Near Mint',v:1150,c:['#16193a','#8f7a3a','#3c4270'],e:'moon',full:1},
+ {id:'p5',f:["Nicknamed Moonbreon, this alternate art card made Evolving Skies the most chased modern set.", "It is notoriously hard to pull, and sealed boxes of the set now cost many times their original price.", "Ungraded copies pass $1,000. A gem mint 10 roughly doubles that."],g:'pk',k:'Pokémon',name:'Umbreon VMAX',hp:'310 HP',set:'2021 Evolving Skies',num:'#215/203',grade:'PSA 10',gl:'Gem Mint',v:2700,c:['#12142a','#3f86ab','#3c4270'],e:'moon',full:1},
+ {id:'m1',f:["The most famous Magic card ever printed, and one of the most powerful. It gives three mana for free.", "Unlimited was the third printing of Magic's first set, with white borders instead of black. The card is on the Reserved List, so it will never be reprinted.", "A top-graded first-print Alpha Lotus sold for $3 million in 2024. This white-bordered copy is ungraded and costs about what a used car does."],g:'mg',k:'Magic',name:'Black Lotus',type:'Artifact',set:'1993 Unlimited',num:'',raw:'Near Mint',v:165000,c:['#6b6357','#26241f','#a59c8c'],e:'lotus'},
+ {id:'m2',f:["One of the ten original dual lands, which count as two land types with no drawback.", "Revised had a big print run, but dual lands are on the Reserved List and can never be reprinted. Blue-black is the most wanted pair.", "Players need them for older formats, which keeps the price in the hundreds."],g:'mg',k:'Magic',name:'Underground Sea',type:'Land',set:'1994 Revised',num:'',raw:'Near Mint',v:600,c:['#2f4c6a','#0e2238','#8a9bb0'],e:'wave'},
+ {id:'m3',f:["A land that makes one green mana for every creature you control. It is a staple of Commander, Magic's most popular format.", "It was printed once, in 1998, and is on the Reserved List, so supply is fixed.", "It costs about as much as a new flagship phone."],g:'mg',k:'Magic',name:"Gaea's Cradle",type:'Legendary Land',set:"1998 Urza's Saga",num:'#321',raw:'Near Mint',v:950,c:['#4c6a32','#1c3014','#b6a77a'],e:'tree'},
+ {id:'m4',f:["Magic's first iconic big creature, from the game's first expansion set in 1993.", "Arabian Nights had a tiny print run and the card is on the Reserved List. It's a collector's piece now and rarely played.", "Low four figures for a near mint copy."],g:'mg',k:'Magic',name:'Juzám Djinn',type:'Creature',set:'1993 Arabian Nights',num:'',raw:'Near Mint',v:1200,c:['#2e2e30','#5e3470','#8f8a80'],e:'orb'},
+ {id:'m5',f:["One of the most played cards in Magic. Nearly every Commander deck runs one.", "It has been reprinted dozens of times. This copy came in a 2023 Lord of the Rings Commander deck.", "Supply is endless. This costs less than a cup of coffee."],g:'mg',k:'Magic',name:'Sol Ring',type:'Artifact',set:'2023 Lord of the Rings Commander',num:'#284',raw:'Near Mint',v:3,c:['#737883','#33373f','#c7c9cf'],e:'ring'},
+ {id:'o2',f:["The first manga rare in the English game, from its debut set Romance Dawn.", "Romance Dawn boxes sold out fast in late 2022, and sealed supply has dried up.", "As the original chase card of the game, it sells in the low four figures."],g:'op',k:'One Piece',name:'Shanks',sub:'Manga Rare',set:'2022 Romance Dawn',num:'OP01-120',raw:'Near Mint',v:1600,c:['#151515','#cfcabd','#a50f26'],e:'hat',cost:10},
+ {id:'o3',f:["Card number 001 of the first set. Zoro is one of the most popular characters in the series.", "Alternate art Leaders are much easier to pull than manga rares, and many copies exist.", "As the leader of the game's first set it still sells for a few hundred dollars."],g:'op',k:'One Piece',name:'Roronoa Zoro',sub:'Leader, alternate art',set:'2022 Romance Dawn',num:'OP01-001',raw:'Near Mint',v:55,c:['#0d3b2a','#5fae86','#1a6b43'],e:'swords',cost:5},
+];
+
+const ART={
+ baseball:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#000" stroke-width="4"/><path d="M27 16c11 18 11 50 0 68M73 16c-11 18-11 50 0 68" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="3 5"/></svg>',
+ basketball:'<svg viewBox="0 0 100 100"><g fill="none" stroke="#000" stroke-width="4"><circle cx="50" cy="50" r="42"/><path d="M50 8v84M8 50h84M21 20c15 16 15 44 0 60M79 20c-15 16-15 44 0 60"/></g></svg>',
+ football:'<svg viewBox="0 0 100 100"><g fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M8 50C22 20 78 20 92 50 78 80 22 80 8 50z"/><path d="M36 50h28M42 44v12M50 44v12M58 44v12" stroke-width="3"/></g></svg>',
+ hockey:'<svg viewBox="0 0 100 100"><g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12l30 62h30"/><ellipse cx="30" cy="80" rx="18" ry="7"/></g></svg>',
+ fire:'<svg viewBox="0 0 100 100"><path d="M50 10c5 18 26 26 22 52-2 15-11 26-22 26S30 77 28 62c-1-12 7-17 10-27 5 9 9 9 9 9-2-14 3-26 3-34z" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M50 56c2 8 9 10 8 18-1 5-4 8-8 8s-7-3-8-8c0-4 4-6 4-10 2 2 4 2 4-8z"/></svg>',
+ moon:'<svg viewBox="0 0 100 100"><path d="M62 12a40 40 0 1 0 26 62 34 34 0 0 1-26-62z"/><circle cx="24" cy="26" r="3"/><circle cx="82" cy="34" r="2"/></svg>',
+ bolt:'<svg viewBox="0 0 100 100"><path d="M58 8L24 56h20l-8 36 40-52H54z"/></svg>',
+ lotus:'<svg viewBox="0 0 100 100"><g fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="round"><path d="M50 14c11 15 11 36 0 54-11-18-11-39 0-54z"/><path d="M50 68C37 57 21 53 10 58c9 14 25 16 40 10z"/><path d="M50 68c13-11 29-15 40-10-9 14-25 16-40 10z"/><path d="M50 68C42 51 30 41 19 39c0 16 15 27 31 29z"/><path d="M50 68c8-17 20-27 31-29 0 16-15 27-31 29z"/></g></svg>',
+ wave:'<svg viewBox="0 0 100 100"><g fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"><path d="M10 40c10-9 18-9 27 0s17 9 27 0 17-9 26 0M10 58c10-9 18-9 27 0s17 9 27 0 17-9 26 0M10 76c10-9 18-9 27 0s17 9 27 0 17-9 26 0"/></g></svg>',
+ tree:'<svg viewBox="0 0 100 100"><g fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"><path d="M50 92V52M50 70L34 56M50 62l14-12"/><circle cx="50" cy="38" r="28"/></g></svg>',
+ orb:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#000" stroke-width="4"/><path d="M50 22l8 19 20 1-16 13 6 20-18-12-18 12 6-20-16-13 20-1z"/></svg>',
+ ring:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="32" fill="none" stroke="#000" stroke-width="9"/><circle cx="50" cy="18" r="8"/></svg>',
+ hat:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="62" rx="44" ry="13" fill="#d9bb6a"/><path d="M24 60c0-24 12-34 26-34s26 10 26 34z" fill="#e6cc80"/><path d="M24 54c16 6 36 6 52 0v8c-16 6-36 6-52 0z" fill="#a50f26"/></svg>',
+ swords:'<svg viewBox="0 0 100 100"><g stroke-linecap="round"><path d="M18 82L78 18M50 86V14M82 82L22 18" stroke="#eef1f3" stroke-width="4"/><path d="M18 82l10-10M50 86V72M82 82L72 72" stroke="#111" stroke-width="6"/></g></svg>'
+};
+
+const $=i=>document.getElementById(i);
+const asOf=(()=>{const a=(window.DAYS&&Object.keys(window.DAYS).length&&window.DAYS[Object.keys(window.DAYS).filter(k=>k<=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date())).sort().pop()]?.asOf)||(window.LIVE&&window.LIVE.asOf);if(!a)return 'recent sales';const[y,m,d]=String(a).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})})();
+{const e=$('asof');if(e)e.textContent=asOf}
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const nice=v=>v<100?Math.max(1,Math.round(v)):v<1000?Math.round(v/5)*5:v<10000?Math.round(v/50)*50:v<100000?Math.round(v/500)*500:Math.round(v/5000)*5000;
+// Show and score the value at the same steps a guess can take, so a matching guess is exact.
+const LIVE=window.LIVE&&window.LIVE.cards||{};
+if(Object.keys(LIVE).length){for(let i=POOL.length-1;i>=0;i--){const l=LIVE[POOL[i].id];if(l&&l.v>0){POOL[i].v=nice(l.v);POOL[i].img=l.img}else POOL.splice(i,1)}}
+// Daily sets: data/days.js holds seven cards per Eastern date, written each night. The day turns at midnight Eastern for everyone.
+const etDay=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const TODAY=etDay(new Date());
+const DAYS=window.DAYS||{};
+const dayKey=Object.keys(DAYS).filter(k=>k<=TODAY).sort().pop();
+const DAILY=dayKey?DAYS[dayKey].cards.map(c=>({...c,v:nice(c.v)})):null;
+// On the site, every card comes from data/days.js: today's seven, plus earlier days for practice rounds.
+if(Object.keys(DAYS).length){POOL.length=0;for(const k of Object.keys(DAYS).filter(k=>k<=TODAY).sort())for(const c of DAYS[k].cards)POOL.push({...c,v:nice(c.v)})}
+const PAST=POOL.filter(c=>!(DAILY||[]).some(d=>d.id===c.id));
+const BY=Object.fromEntries(POOL.map(c=>[c.id,c]));
+const toT=v=>Math.round(Math.log10(Math.max(1,v))*100);
+const pts=(g,a)=>Math.round(1000*Math.max(0,1-Math.abs(Math.log(g/a))/Math.log(5)));
+const MULT=[1,.75,.5,.25];
+const tier=p=>p>=950?1:p>=700?2:p>=350?3:4;
+const closeWord=p=>p>=950?'Bullseye':p>=850?'Sharp':p>=650?'Close':p>=350?'In the ballpark':p>0?'Way off':'Off the map';
+const tierColor=['','var(--t1)','var(--t2)','var(--t3)','var(--t4)'];
+const emoji=['','🟦','⬜','🟧','🟥'];
+
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickSeven(seed){
+  const r=rng(seed*9973+7),by=g=>shuffle(POOL.filter(c=>c.g===g),r);
+  const sp=by('sp'),pk=by('pk'),mg=by('mg'),op=by('op');
+  const take=[sp[0],sp[1],pk[0],pk[1],mg[0],op[0]];
+  take.push(shuffle([sp[2],pk[2],mg[1],op[1]],r)[0]);
+  return shuffle(take,r).map(c=>c.id);
+}
+const utcDay=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const dayNo=utcDay(TODAY)-utcDay('2026-12-01')+1;
+const KEY='dailycomps-v2';
+
+function face(c){
+  if(c.img)return `<div class="card photo${c.wide?' wide':''}" data-name="${c.name}"><img src="${c.img}" referrerpolicy="no-referrer" alt="${c.name}, ${c.set}" loading="lazy" decoding="async"><div class="shine"></div></div>`;
+  const s=`--c1:${c.c[0]};--c2:${c.c[1]};--c3:${c.c[2]}`,a=`<div class="art">${ART[c.e]}</div>`;
+  if(c.g==='sp')return `<div class="card sp" style="${s}">${a}<div class="yr">${c.set.slice(0,4)}</div><div class="plate"><b>${c.name}</b><i>${c.team}</i></div><div class="shine"></div></div>`;
+  if(c.g==='pk')return `<div class="card pk${c.full?' full':''}" style="${s}"><div class="in"></div>${a}<div class="top"><span>${c.name}</span><small>${c.hp}</small></div><div class="tx"><i></i><i></i><i></i><i></i></div><div class="shine"></div></div>`;
+  if(c.g==='mg')return `<div class="card mg" style="${s}"><div class="in"></div>${a}<div class="bar n1"><span>${c.name}</span></div><div class="bar n2"><span>${c.type}</span></div><div class="tx"><i></i><i></i><i></i></div><div class="shine"></div></div>`;
+  return `<div class="card op" style="${s}">${a}<div class="cost">${c.cost}</div><div class="foot"><b>${c.name}</b><i>${c.num}</i></div><div class="shine"></div></div>`;
+}
+function cardHTML(c){
+  if(c.grade)return `<div class="slab pop"><div class="lab"><span>${c.set}</span><b>${c.grade.split(' ')[1]}<small>${c.gl}</small></b><span>${c.name} ${c.num}</span></div>${face(c)}</div>`;
+  return `<div class="sleeve pop">${face(c)}</div>`;
+}
+const hintText=(c,n)=>c.f[n];
+
+let S;
+function fresh(mode){
+  if(mode==='practice')return{mode,day:dayNo,picks:shuffle(PAST,rng(Math.floor(Math.random()*1e6)+1000)).slice(0,7).map(c=>c.id),i:0,g:[],h:[],t:toT(250)};
+  return{mode:'daily',day:dayNo,picks:DAILY?DAILY.map(c=>c.id):pickSeven(dayNo),i:0,g:[],h:[],t:toT(250)};
+}
+function save(){if(S.mode!=='daily')return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.day===dayNo&&x.picks?.length===7&&x.picks.every(id=>BY[id])){x.h=x.h||[];return x}}catch(e){}return null}
+
+const guessVal=()=>nice(10**(S.t/100));
+const hintsAt=i=>S.h[i]||0;
+const raw=i=>pts(S.g[i],BY[S.picks[i]].v);
+const score=i=>Math.round(raw(i)*MULT[hintsAt(i)]);
+const total=()=>S.g.reduce((s,g,i)=>s+score(i),0);
+const hintNote=n=>n?`${n} hint${n>1?'s':''}, ×${MULT[n]}`:'';
+
+function render(){
+  const d=new Date(TODAY+'T12:00:00');
+  $('day').textContent=(S.mode==='practice'?'Practice round · ':'No. '+S.day+' · ')+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  $('pips').innerHTML=S.picks.map((id,i)=>`<i class="pip ${S.g[i]!=null?'t'+tier(score(i)):i===S.i?'now':''}"></i>`).join('');
+  $('runTitle').textContent=S.mode==='practice'?'Practice seven':"Today's seven";
+  $('rows').innerHTML=S.picks.map((id,i)=>{
+    const c=BY[id],g=S.g[i];
+    if(g==null)return `<div class="r wait"><span class="n">${i+1}</span><span class="t">${i===S.i?'Up now':'Hidden'}<small>${c.k}</small></span><span class="p">–</span><div class="bar"></div></div>`;
+    const p=score(i),hn=hintNote(hintsAt(i));
+    return `<div class="r"><span class="n">${i+1}</span><span class="t">${c.name} · ${c.set}${c.num?' '+c.num:''}<small>${c.grade||'Raw '+c.raw} · value ${money(c.v)} · you said ${money(g)}${hn?' · '+hn:''}</small></span><span class="p">${p}</span><div class="bar"><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></div></div>`;
+  }).join('');
+  $('stage').classList.toggle('fin',S.i>=7);
+  if(S.i>=7)return renderEnd();
+  const c=BY[S.picks[S.i]],done=S.g[S.i]!=null,h=hintsAt(S.i);
+  const head=`<div class="tag"><em>${c.k}</em><em>${c.grade?'Graded '+c.grade:'Raw, '+c.raw}</em><span>Card ${S.i+1} of 7</span></div>
+    <h2>${c.name}</h2><div class="meta">${c.set}${c.num?' · '+c.num:''}${c.sub?' · '+c.sub:''}${c.grade?' · '+c.grade+' '+c.gl:''}</div>`;
+  let body;
+  if(!done){
+    const list=h?`<ul>${[0,1,2].slice(0,h).map(n=>`<li><span>Hint ${n+1}</span>${hintText(c,n)}</li>`).join('')}</ul>`:'';
+    body=`<p class="ask">What is it worth today?</p>
+    <label class="price" for="gin"><span>$</span><input id="gin" inputmode="decimal" autocomplete="off" aria-label="Your guess in dollars" value="${guessVal().toLocaleString('en-US')}"></label>
+    <input type="range" id="gsl" min="0" max="600" step="1" value="${S.t}" aria-label="Guess slider, $1 to $1,000,000">
+    <div class="ticks">${[[0,'$1'],[100,'$10'],[200,'$100'],[300,'$1K'],[400,'$10K'],[500,'$100K'],[600,'$1M']].map(([t,l])=>`<button data-t="${t}">${l}</button>`).join('')}</div>
+    <div class="hints">${list}${h<3?`<button class="hbtn" id="hint">${h?'Another hint':'Need a hint?'} <small>score ×${MULT[h+1]}</small></button>`:'<p>No hints left for this card.</p>'}</div>
+    <button class="go" id="lock">Lock in guess</button><span class="max">${h?'Worth up to '+MULT[h]*1000:''}</span>`;
+  }else{
+    const g=S.g[S.i],rp=raw(S.i),p=score(S.i),r=g/c.v,off=r>=1?`${r>=2?r.toFixed(1)+'x':Math.round((r-1)*100)+'%'} high`:`${1/r>=2?(1/r).toFixed(1)+'x':Math.round((1-r)*100)+'%'} low`;
+    body=`<div class="res"><p class="ask">Market value</p><div class="big" id="big">${money(c.v)}</div>
+    <div class="cmp">You guessed <b>${money(g)}</b>, ${Math.abs(r-1)<.005?'dead on':off}.</div>
+    <div class="meter"><i id="mt" style="width:0;background:${tierColor[tier(p)]}"></i></div>
+    <div class="ptsrow"><span>${closeWord(rp)}${h?`<small>${rp} × ${MULT[h]} for ${h} hint${h>1?'s':''}</small>`:''}</span><b>+${p}</b></div>
+    <button class="go" id="next">${S.i<6?'Next card':'See my score'}</button>
+    <p class="note">Fair market value from Hobby Card Index, ${asOf}.</p></div>`;
+  }
+  $('stage').innerHTML=`<div class="show"><div class="floor"></div>${cardHTML(c)}</div><div class="panel">${head}${body}</div>`;
+  if(!done)bindGuess();
+  else{
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const m=$('mt');if(m)m.style.width=score(S.i)/10+'%'}));
+    countUp($('big'),c.v);
+    $('next').onclick=()=>{S.i++;S.t=toT(250);save();render();window.scrollTo({top:0,behavior:'smooth'})};
+    $('next').focus({preventScroll:true});
+  }
+}
+function countUp(el,v){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const t0=performance.now(),D=900;
+  const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;el.textContent=money(v*e);if(k<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+function parse(s){
+  s=String(s).toLowerCase().replace(/[$,\s]/g,'');
+  const m=s.match(/^(\d*\.?\d+)([km]?)$/);if(!m)return null;
+  const n=parseFloat(m[1])*(m[2]==='k'?1e3:m[2]==='m'?1e6:1);
+  return n>0?Math.min(n,1e7):null;
+}
+function bindGuess(){
+  const gin=$('gin'),gsl=$('gsl');
+  if(S.typed)gin.value=Math.round(S.typed).toLocaleString('en-US');
+  gsl.oninput=()=>{S.t=+gsl.value;S.typed=null;gin.value=guessVal().toLocaleString('en-US')};
+  gin.oninput=()=>{const n=parse(gin.value);if(n){S.t=Math.min(600,toT(n));gsl.value=S.t;S.typed=n}else S.typed=null};
+  gin.onblur=()=>{if(S.typed)gin.value=Math.round(S.typed).toLocaleString('en-US')};
+  gin.onkeydown=e=>{if(e.key==='Enter')lock()};
+  document.querySelectorAll('.ticks button').forEach(b=>b.onclick=()=>{S.t=+b.dataset.t;S.typed=null;gsl.value=S.t;gin.value=guessVal().toLocaleString('en-US')});
+  $('lock').onclick=lock;
+  const hb=$('hint');if(hb)hb.onclick=()=>{S.h[S.i]=hintsAt(S.i)+1;save();render()};
+}
+function lock(){
+  S.g[S.i]=S.typed?Math.round(S.typed):guessVal();S.typed=null;save();render();
+}
+function share(){
+  const em=S.picks.map((id,i)=>emoji[tier(score(i))]).join(''),hs=S.picks.reduce((s,_,i)=>s+hintsAt(i),0);
+  return `Comp the Card ${S.mode==='practice'?'practice':'No. '+S.day} · ${total().toLocaleString('en-US')}/7,000${hs?` · ${hs} hint${hs>1?'s':''}`:''}\n${em}`;
+}
+const rank=t=>t>=6300?'Expert appraiser':t>=5200?'Sharp dealer':t>=4000?'Seasoned collector':t>=2500?'Casual collector':'New to the hobby';
+function renderEnd(){
+  const t=total();
+  $('stage').innerHTML=`<div class="end pop">
+   <div><div class="tag"><em>${S.mode==='practice'?'Practice round':'No. '+S.day}</em><span>All seven priced</span></div>
+    <div class="score">${t.toLocaleString('en-US')}<small> / 7,000</small></div><h2>${rank(t)}</h2></div>
+   <div><div class="row-btns"><button class="go" id="cp">Copy result</button>${PAST.length>=7?'<button class="ghost" id="pr">Practice round</button>':''}</div>
+    <p class="next" id="cpmsg" role="status"></p>
+    <p class="next">${S.mode==='practice'?'<button class="hbtn" id="back">Back to today\'s result</button>':'Next seven in <b id="cd"></b>'}</p></div>
+  </div>
+  <div class="strip">${S.picks.map((id,i)=>{const c=BY[id],p=score(i),h=hintsAt(i);return `<div class="cell"><div class="thumb">${face(c)}</div><u><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></u><div><b style="color:${tierColor[tier(p)]}">${p}</b>${money(c.v)}<br>You: ${money(S.g[i])}${h?`<br>${h} hint${h>1?'s':''}`:''}</div></div>`}).join('')}</div>
+  <div class="learn"><h3>Behind Today's Cards</h3>${S.picks.map((id,i)=>{const c=BY[id],h=hintsAt(i);return `<div class="lrow"><div class="lhd"><span>${i+1}</span><div><b>${c.name}</b><i>${c.set}${c.num?' '+c.num:''} · ${c.grade||'Raw'} · ${money(c.v)}</i></div></div><ol>${c.f.map((f,n)=>`<li${n<h?' class="seen"':''}><span>Hint ${n+1}${n<h?' · used':''}</span>${f}</li>`).join('')}</ol></div>`}).join('')}</div>`;
+  $('cp').onclick=()=>{const s=share();(navigator.clipboard?.writeText(s)||Promise.reject()).then(()=>$('cpmsg').textContent='Copied. Paste it anywhere.').catch(()=>{$('cpmsg').textContent=s})};
+  if($('pr'))$('pr').onclick=()=>{S=fresh('practice');render();window.scrollTo({top:0,behavior:'smooth'})};
+  const bk=$('back');if(bk)bk.onclick=()=>{S=load()||fresh('daily');render()};
+  tick();
+}
+function tick(){
+  const el=$('cd');if(!el)return;
+  const n=new Date();if(etDay(n)!==TODAY){location.reload();return}
+  const [h,mi,se]=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(n).split(':').map(Number);const s=Math.max(0,86400-(h*3600+mi*60+se));
+  el.textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
+}
+setInterval(tick,1000);
+
+$('eg').innerHTML=[[1,'Exact'],[1.1,'10% off'],[1.5,'50% off'],[2,'Off by 2x'],[3,'Off by 3x']].map(([r,l])=>{const p=pts(r,1);return `<div><span>${l}</span><span style="width:${p/10}%"></span><b>${p}</b></div>`}).join('');
+
+function start(d){
+  if(!DAILY&&!PAST.length&&Object.keys(DAYS).length){$('stage').innerHTML='<p class="ask">The first seven cards arrive at midnight Eastern.</p>';return}
+  S=(d&&d.picks&&d.day===dayNo)?d:(load()||fresh('daily'));
+  S.h=S.h||[];
+  render();
+}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const c=t.closest('.card');if(c)c.classList.add('noimg')}},true);
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
