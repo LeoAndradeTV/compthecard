@@ -1,5 +1,5 @@
-// Cloudflare Pages Function: today's score distribution for Comp the Card.
-// Needs a D1 database bound to this Pages project as DB (Settings > Bindings).
+// today's score distribution for Comp the Card.
+// Uses the D1 database bound as DB in wrangler.jsonc.
 //   POST /api/scores  {day:"YYYY-MM-DD", player:"<random id>", score:0..7000}  saves one score per player per day
 //   GET  /api/scores?day=YYYY-MM-DD&score=N                                     histogram + how many scored below N
 const BUCKET = 250, MAX = 7000, NB = MAX / BUCKET + 1;

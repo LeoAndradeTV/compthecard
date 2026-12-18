@@ -1,0 +1,14 @@
+// Cloudflare Worker config for compthecard.gg. Cloudflare builds and deploys this on every push to main.
+{
+  "name": "compthecard",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "compthecard-scores", "database_id": "657ae47f-e8f7-4768-a969-1df28a84015f" }
+  ]
+}
