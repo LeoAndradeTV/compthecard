@@ -197,7 +197,6 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 .pop{animation:pop .45s cubic-bezier(.2,.9,.3,1)}
 @keyframes pop{from{transform:translateY(10px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.price.nudge{animation:nudge .45s}@keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.price.nudge{animation:none;outline:2px solid var(--t4)}}
 </style>
 </head>
 <body>
@@ -398,18 +397,16 @@ function parse(s){
 function bindGuess(){
   const gin=$('gin'),gsl=$('gsl');
   if(S.typed)gin.value=Math.round(S.typed).toLocaleString('en-US');
-  gsl.oninput=()=>{S.moved=1;S.t=+gsl.value;S.typed=null;gin.value=guessVal().toLocaleString('en-US')};
-  gin.oninput=()=>{S.moved=1;const n=parse(gin.value);if(n){S.t=Math.min(600,toT(n));gsl.value=S.t;S.typed=n}else S.typed=null};
+  gsl.oninput=()=>{S.t=+gsl.value;S.typed=null;gin.value=guessVal().toLocaleString('en-US')};
+  gin.oninput=()=>{const n=parse(gin.value);if(n){S.t=Math.min(600,toT(n));gsl.value=S.t;S.typed=n}else S.typed=null};
   gin.onblur=()=>{if(S.typed)gin.value=Math.round(S.typed).toLocaleString('en-US')};
   gin.onkeydown=e=>{if(e.key==='Enter')lock()};
-  document.querySelectorAll('.ticks button').forEach(b=>b.onclick=()=>{S.moved=1;S.t=+b.dataset.t;S.typed=null;gsl.value=S.t;gin.value=guessVal().toLocaleString('en-US')});
+  document.querySelectorAll('.ticks button').forEach(b=>b.onclick=()=>{S.t=+b.dataset.t;S.typed=null;gsl.value=S.t;gin.value=guessVal().toLocaleString('en-US')});
   $('lock').onclick=lock;
   const hb=$('hint');if(hb)hb.onclick=()=>{S.h[S.i]=hintsAt(S.i)+1;save();render()};
 }
 function lock(){
-  // The starting price is just a placeholder: make the player set their own guess.
-  if(!S.moved){const p=document.querySelector('.price');if(p){p.classList.remove('nudge');void p.offsetWidth;p.classList.add('nudge')}const g=$('gin');if(g){g.focus();g.select()}return}
-  S.g[S.i]=S.typed?Math.round(S.typed):guessVal();S.typed=null;S.moved=0;save();render();
+  S.g[S.i]=S.typed?Math.round(S.typed):guessVal();S.typed=null;save();render();
 }
 function share(){
   const em=S.picks.map((id,i)=>emoji[tier(score(i))]).join(''),hs=S.picks.reduce((s,_,i)=>s+hintsAt(i),0);
