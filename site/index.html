@@ -201,14 +201,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 /* start page */
 .intro{background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(120,135,190,.24),transparent 72%),var(--stage);color:#fff;min-height:calc(100svh - 64px);display:grid;place-items:center;padding:clamp(40px,8vw,96px) 20px;text-align:center}
 .intro[hidden],main>section[hidden]{display:none}
-.intro .in{max-width:760px}
-.intro .fan{display:flex;justify-content:center;margin:0 auto clamp(26px,4vw,40px);height:clamp(130px,20vw,190px)}
-.intro .fan i{width:clamp(78px,12vw,112px);aspect-ratio:63/88;border-radius:7px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04));box-shadow:0 24px 40px -18px #000;margin:0 -16px;transform-origin:50% 120%}
-.intro .fan i:nth-child(1){transform:rotate(-18deg)}.intro .fan i:nth-child(2){transform:rotate(-6deg) translateY(-8px)}.intro .fan i:nth-child(3){transform:rotate(6deg) translateY(-8px)}.intro .fan i:nth-child(4){transform:rotate(18deg)}
-.intro .fan i:nth-child(2){background:linear-gradient(160deg,rgba(109,139,255,.55),rgba(109,139,255,.08))}
+.intro .in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
 .intro h1{font:700 clamp(38px,7vw,68px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 .intro p{font-size:clamp(17px,2.2vw,20px);color:#c4c7d2;margin:0 auto 30px;max-width:34ch}
-.intro .meta{font-size:14px;color:#8c909c;margin:18px 0 0}
 /* score distribution */
 .dist{flex-basis:100%;margin-top:8px}
 .dist[hidden]{display:none}
@@ -230,11 +225,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 
 <main>
 <section class="intro" id="intro" hidden><div class="in">
-  <div class="fan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <h1>Test Your Hobby Knowledge!</h1>
   <p>Comp each card from memory and see how you stack against other collectors</p>
   <button class="go" id="play">Play today's seven</button>
-  <p class="meta" id="introMeta"></p>
 </div></section>
 <section class="stage band"><div class="wrap" id="stage"></div></section>
 
@@ -494,7 +487,7 @@ function showIntro(){
   const fresh0=S.mode==='daily'&&!S.begun&&!S.g.length&&DAILY;
   $('intro').hidden=!fresh0;
   document.querySelectorAll('main>section:not(.intro)').forEach(x=>x.hidden=!!fresh0);
-  if(fresh0){$('introMeta').textContent=`No. ${dayNo} · ${new Date(TODAY+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} · 7 cards`;$('play').onclick=()=>{S.begun=1;save();showIntro();render();window.scrollTo({top:0})}}
+  if(fresh0){$('play').onclick=()=>{S.begun=1;save();showIntro();render();window.scrollTo({top:0})}}
 }
 function start(d){
   if(!DAILY&&!PAST.length&&Object.keys(DAYS).length){$('stage').innerHTML='<p class="ask">The first seven cards arrive at midnight Eastern.</p>';return}
