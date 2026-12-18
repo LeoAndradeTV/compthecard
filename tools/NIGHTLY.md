@@ -13,14 +13,16 @@ Card images are linked from Hobby Card Index (their terms: hotlink, don't copy),
 
 1. DATE = tomorrow in America/New_York (`TZ=America/New_York date -d tomorrow +%F`).
    If `queue/DATE.json` exists or `site/data/days.js` already has DATE, stop and report "already done".
-2. Pick 7 cards: at least 2 sports, 2 Pokémon, 1 Magic, 1 One Piece, plus 1 wild card of any kind.
-   Mix eras (vintage, 1990s-2000s, modern) and graded (PSA 7-10) with raw. Favor cards people talk about now
+2. Get tonight's slots: `python3 -I tools/daily.py plan DATE`. Each of the 7 slots has a category and an era, drawn at
+   random per date (Leo's rule, Dec 18: categories fully random, even lopsided; mostly modern 2010+, with 1 or 2
+   vintage cards released before 2000). Fill each slot with one card; `check`/`stage` refuse picks that don't match.
+   Give every pick its release "year". Mix graded (PSA 7-10) and raw. Favor cards people talk about now
    (web search: new releases, rookies, big games, anniversaries) and cards with a story worth teaching.
    No card used in the last 120 days (`tools/history.json`, enforced). No same player/Pokémon two days running.
    Find HCI ids: `python3 -I tools/daily.py probe "query" [category]`. Categories: pokemon, magic-tcg, one-piece
    (sports: leave it out). Prefer English printings. Need volume >= 50, grade prices in order, an image.
    The scan must show the bare card (a slab photo can't be cropped when linked), so check it in step 5.
-3. Write `tools/next.json` (format in tools/daily.py). `python3 -I tools/daily.py check tools/next.json` shows each price.
+3. Write `tools/next.json` (format in tools/daily.py). `python3 -I tools/daily.py check tools/next.json DATE` shows each price and checks the slots.
 4. Three hints per card, Leo's rules: no price ranges in hints 1-2. Hint 1 = the story, hint 2 = rarity/supply,
    hint 3 = a price nudge by comparison ("about what a game console costs", "ten times the raw copy").
    FACT-CHECK every factual claim against a page you actually fetched tonight (WebSearch, then WebFetch); put the URLs

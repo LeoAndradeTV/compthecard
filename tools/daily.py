@@ -6,11 +6,12 @@ Card Index key as a network secret (host hobbycardindex.com, header X-API-Key).
 The key is never read, printed or stored here.
 
   python3 -I tools/daily.py probe "query" [category]   search HCI (category: pokemon, magic, one-piece, ...)
-  python3 -I tools/daily.py check tools/next.json      fetch today's price for each pick, flag problems
+  python3 -I tools/daily.py plan DATE                  tonight's random slots: a category and an era for each of the 7 cards
+  python3 -I tools/daily.py check tools/next.json DATE fetch today's price for each pick, flag problems
   python3 -I tools/daily.py stage tools/next.json DATE write queue/DATE.json (DATE = YYYY-MM-DD, Eastern)
 
 next.json is a list of exactly 7 picks written by the nightly run:
-  {"hci": 3528545, "gk": "loose"|"psa10"|"psa9"|..., "g": "sp"|"pk"|"mg"|"op",
+  {"hci": 3528545, "gk": "loose"|"psa10"|"psa9"|..., "g": "sp"|"pk"|"mg"|"op", "year": 2023,
    "name": "Charizard ex", "set": "2023 Scarlet & Violet 151", "num": "#199/165",
    "team": "...", "sub": "...",                       (optional)
    "f": ["story", "rarity/supply", "price nudge"],
@@ -33,7 +34,27 @@ GRADE = {"psa10": ("PSA 10", "Gem Mint"), "psa9": ("PSA 9", "Mint"), "psa8": ("P
          "psa7": ("PSA 7", "NM"), "bgs10": ("BGS 9.5", "Gem Mint"), "cgc10": ("CGC 10", "Gem Mint"),
          "sgc10": ("SGC 10", "Gem Mint")}
 KIND = {"sp": "Sports", "pk": "Pokémon", "mg": "Magic", "op": "One Piece"}
-MIX = {"sp": 2, "pk": 2, "mg": 1, "op": 1}  # plus one wild card of any kind
+# Leo (Dec 18): categories fully random each day (any mix, even lopsided); skew modern (2010+),
+# with at least one and ideally two vintage cards (released before 2000) per day.
+MODERN_FROM, VINTAGE_BEFORE = 2010, 2000
+NO_VINTAGE = {"op"}  # One Piece started in 2022
+
+
+def plan(date):
+    """The day's seven slots, drawn at random but the same every time for a given date."""
+    import random
+    r = random.Random("compthecard-" + date)
+    n_vintage = 2 if r.random() < 0.6 else 1
+    slots = []
+    for i in range(7):
+        era = "vintage" if i < n_vintage else "modern"
+        cats = [g for g in KIND if not (era == "vintage" and g in NO_VINTAGE)]
+        slots.append({"g": r.choice(cats), "era": era})
+    return slots
+
+
+def era_of(year):
+    return "vintage" if year < VINTAGE_BEFORE else "modern" if year >= MODERN_FROM else "2000s"
 BAD = re.compile(r'[<>"`]|\$\{')
 
 _last = [0.0]
@@ -81,22 +102,27 @@ def history():
         return []
 
 
+def fmt(pairs):
+    return ", ".join(f"{KIND.get(g, g)} {e}" for g, e in pairs)
+
+
 def check(picks, date=None):
     """Return (rows, problems). rows hold the live price data for each pick."""
     problems, rows = [], []
     if len(picks) != 7:
         problems.append(f"need 7 picks, have {len(picks)}")
-    counts = {g: sum(1 for p in picks if p.get("g") == g) for g in KIND}
-    for g, n in MIX.items():
-        if counts.get(g, 0) < n:
-            problems.append(f"mix: need at least {n} {KIND[g]}, have {counts.get(g, 0)}")
+    if date:
+        want = sorted((x["g"], x["era"]) for x in plan(date))
+        have = sorted((p.get("g"), era_of(int(p["year"])) if isinstance(p.get("year"), int) else "no year") for p in picks)
+        if want != have:
+            problems.append(f"picks don't match tonight's plan. Plan: {fmt(want)}. Picks: {fmt(have)}")
     if len({p.get("hci") for p in picks}) != len(picks):
         problems.append("the same card is picked twice")
     cutoff = (datetime.date.fromisoformat(date) if date else datetime.date.today()) - datetime.timedelta(days=NO_REPEAT_DAYS)
     recent = {h["hci"]: h["date"] for h in history() if datetime.date.fromisoformat(h["date"]) > cutoff and h["date"] != date}
     for i, p in enumerate(picks, 1):
         tag = f"#{i} {p.get('name')}"
-        for k in ("hci", "gk", "g", "name", "set", "f", "src"):
+        for k in ("hci", "gk", "g", "name", "set", "year", "f", "src"):
             if k not in p:
                 problems.append(f"{tag}: missing {k}")
         if p.get("g") not in KIND:
@@ -150,6 +176,8 @@ def stage(path, date):
     if problems:
         print("\nNOT STAGED. Fix these and run again:\n  " + "\n  ".join(problems))
         sys.exit(1)
+    import random
+    random.Random("order-" + date).shuffle(rows)  # play order is random, not slot order
     from PIL import Image
     import io
     os.makedirs(PREVIEW, exist_ok=True)
@@ -187,8 +215,11 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["probe"] and len(a) >= 2:
         probe(a[1], a[2] if len(a) > 2 else None)
-    elif a[:1] == ["check"] and len(a) == 2:
-        _, probs = check(json.load(open(a[1])))
+    elif a[:1] == ["plan"] and len(a) == 2:
+        for i, x in enumerate(plan(a[1]), 1):
+            print(f"{i}. {KIND[x['g']]}, {'vintage (before %d)' % VINTAGE_BEFORE if x['era'] == 'vintage' else 'modern (%d or later)' % MODERN_FROM}")
+    elif a[:1] == ["check"] and len(a) in (2, 3):
+        _, probs = check(json.load(open(a[1])), a[2] if len(a) == 3 else None)
         print("\nAll checks pass." if not probs else "\nProblems:\n  " + "\n  ".join(probs))
         sys.exit(1 if probs else 0)
     elif a[:1] == ["stage"] and len(a) == 3:
