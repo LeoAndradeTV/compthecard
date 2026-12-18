@@ -197,6 +197,28 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 .pop{animation:pop .45s cubic-bezier(.2,.9,.3,1)}
 @keyframes pop{from{transform:translateY(10px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* start page */
+.intro{background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(120,135,190,.24),transparent 72%),var(--stage);color:#fff;min-height:calc(100svh - 64px);display:grid;place-items:center;padding:clamp(40px,8vw,96px) 20px;text-align:center}
+.intro[hidden],main>section[hidden]{display:none}
+.intro .in{max-width:760px}
+.intro .fan{display:flex;justify-content:center;margin:0 auto clamp(26px,4vw,40px);height:clamp(130px,20vw,190px)}
+.intro .fan i{width:clamp(78px,12vw,112px);aspect-ratio:63/88;border-radius:7px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04));box-shadow:0 24px 40px -18px #000;margin:0 -16px;transform-origin:50% 120%}
+.intro .fan i:nth-child(1){transform:rotate(-18deg)}.intro .fan i:nth-child(2){transform:rotate(-6deg) translateY(-8px)}.intro .fan i:nth-child(3){transform:rotate(6deg) translateY(-8px)}.intro .fan i:nth-child(4){transform:rotate(18deg)}
+.intro .fan i:nth-child(2){background:linear-gradient(160deg,rgba(109,139,255,.55),rgba(109,139,255,.08))}
+.intro h1{font:700 clamp(38px,7vw,68px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
+.intro p{font-size:clamp(17px,2.2vw,20px);color:#c4c7d2;margin:0 auto 30px;max-width:34ch}
+.intro .meta{font-size:14px;color:#8c909c;margin:18px 0 0}
+/* score distribution */
+.dist{flex-basis:100%;margin-top:8px}
+.dist[hidden]{display:none}
+.dist h3{font:600 15px/1.3 Inter,sans-serif;margin:0 0 4px;color:#fff}
+.dist p{margin:0 0 14px;color:#9a9eab;font-size:14px}
+.dist .bars{display:flex;align-items:flex-end;gap:3px;height:120px}
+.dist .bars i{flex:1;min-width:0;background:rgba(255,255,255,.16);border-radius:2px 2px 0 0;min-height:2px;position:relative}
+.dist .bars i.me{background:var(--acc)}
+.dist .bars i.me::after{content:"You";position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 12px/1 Inter,sans-serif;color:var(--acc)}
+.dist .ax{display:flex;justify-content:space-between;font-size:12px;color:#8c909c;margin-top:6px}
 </style>
 </head>
 <body>
@@ -207,6 +229,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 </div></header>
 
 <main>
+<section class="intro" id="intro" hidden><div class="in">
+  <div class="fan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <h1>Test Your Hobby Knowledge!</h1>
+  <p>Comp each card from memory and see how you stack against the competition</p>
+  <button class="go" id="play">Play today's seven</button>
+  <p class="meta" id="introMeta"></p>
+</div></section>
 <section class="stage band"><div class="wrap" id="stage"></div></section>
 
 <section class="run band"><div class="wrap">
@@ -421,6 +450,7 @@ function renderEnd(){
    <div><div class="row-btns"><button class="go" id="cp">Copy result</button>${PAST.length>=7?'<button class="ghost" id="pr">Practice round</button>':''}</div>
     <p class="next" id="cpmsg" role="status"></p>
     <p class="next">${S.mode==='practice'?'<button class="hbtn" id="back">Back to today\'s result</button>':'Next seven in <b id="cd"></b>'}</p></div>
+   <div class="dist" id="dist" hidden></div>
   </div>
   <div class="strip">${S.picks.map((id,i)=>{const c=BY[id],p=score(i),h=hintsAt(i);return `<div class="cell"><div class="thumb">${face(c)}</div><u><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></u><div><b style="color:${tierColor[tier(p)]}">${p}</b>${money(c.v)}<br>You: ${money(S.g[i])}${h?`<br>${h} hint${h>1?'s':''}`:''}</div></div>`}).join('')}</div>
   <div class="learn"><h3>Behind Today's Cards</h3>${S.picks.map((id,i)=>{const c=BY[id],h=hintsAt(i);return `<div class="lrow"><div class="lhd"><span>${i+1}</span><div><b>${c.name}</b><i>${c.set}${c.num?' '+c.num:''} · ${c.grade||'Raw'} · ${money(c.v)}</i></div></div><ol>${c.f.map((f,n)=>`<li${n<h?' class="seen"':''}><span>Hint ${n+1}${n<h?' · used':''}</span>${f}</li>`).join('')}</ol></div>`}).join('')}</div>`;
@@ -428,6 +458,7 @@ function renderEnd(){
   if($('pr'))$('pr').onclick=()=>{S=fresh('practice');render();window.scrollTo({top:0,behavior:'smooth'})};
   const bk=$('back');if(bk)bk.onclick=()=>{S=load()||fresh('daily');render()};
   tick();
+  if(S.mode==='daily')loadDist();
 }
 function tick(){
   const el=$('cd');if(!el)return;
@@ -439,11 +470,38 @@ setInterval(tick,1000);
 
 $('eg').innerHTML=[[1,'Exact'],[1.1,'10% off'],[1.5,'50% off'],[2,'Off by 2x'],[3,'Off by 3x']].map(([r,l])=>{const p=pts(r,1);return `<div><span>${l}</span><span style="width:${p/10}%"></span><b>${p}</b></div>`}).join('');
 
+
+// Score distribution: save this player's score once, then show where it falls among today's players.
+const API='/api/scores';
+function playerId(){try{let p=localStorage.getItem('ctc-player');if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,'0')).join('').slice(0,20);localStorage.setItem('ctc-player',p)}return p}catch(e){return null}}
+async function loadDist(){
+  const el=$('dist');if(!el||!dayKey||location.protocol==='file:')return;
+  const t=total(),pid=playerId();
+  try{
+    let d;
+    if(!S.posted&&pid){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({day:dayKey,player:pid,score:t})});if(r.ok){d=await r.json();S.posted=1;save()}}
+    if(!d){const r=await fetch(`${API}?day=${dayKey}&score=${t}`);if(!r.ok)return;d=await r.json()}
+    if(!d.total)return;
+    const mx=Math.max(...d.buckets),mine=Math.min(d.buckets.length-1,Math.floor(t/d.bucket));
+    const pct=d.total>1?Math.round(100*d.below/(d.total-1)):100;
+    el.innerHTML=`<h3>How you stack up</h3><p>${d.total>1?`You beat ${pct}% of today's ${d.total.toLocaleString('en-US')} players.`:'You are the first to finish today.'}</p>
+      <div class="bars" role="img" aria-label="Today's scores from 0 to 7,000, your score is in the highlighted bar">${d.buckets.map((n,i)=>`<i class="${i===mine?'me':''}" style="height:${Math.max(2,Math.round(100*n/mx))}%"></i>`).join('')}</div>
+      <div class="ax"><span>0</span><span>3,500</span><span>7,000</span></div>`;
+    el.hidden=false;
+  }catch(e){}
+}
+function showIntro(){
+  const fresh0=S.mode==='daily'&&!S.begun&&!S.g.length&&DAILY;
+  $('intro').hidden=!fresh0;
+  document.querySelectorAll('main>section:not(.intro)').forEach(x=>x.hidden=!!fresh0);
+  if(fresh0){$('introMeta').textContent=`No. ${dayNo} · ${new Date(TODAY+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} · 7 cards`;$('play').onclick=()=>{S.begun=1;save();showIntro();render();window.scrollTo({top:0})}}
+}
 function start(d){
   if(!DAILY&&!PAST.length&&Object.keys(DAYS).length){$('stage').innerHTML='<p class="ask">The first seven cards arrive at midnight Eastern.</p>';return}
   S=(d&&d.picks&&d.day===dayNo)?d:(load()||fresh('daily'));
   S.h=S.h||[];
   render();
+  showIntro();
 }
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const c=t.closest('.card');if(c)c.classList.add('noimg')}},true);
 window.claude?.hot?.snapshot?.(()=>S);

@@ -8,6 +8,7 @@ Magic and One Piece, graded and raw. Guess what each one is worth today. Prices 
 - `queue/`: tomorrow's cards, written each night, private until midnight.
 - `tools/`: nightly card picking (`daily.py`), midnight release (`release.py`), browser test (`test_page.mjs`),
   and the nightly runbook (`NIGHTLY.md`).
+- `functions/api/scores.js`: Cloudflare Pages Function that saves each player's daily score and returns the day's distribution (needs a D1 database bound as `DB`).
 - `.github/workflows/release.yml`: moves the day's queued cards onto the site at midnight Eastern.
 
 Run it locally: `python3 -m http.server -d site 8000`.

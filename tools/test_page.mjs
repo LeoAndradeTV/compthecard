@@ -55,6 +55,10 @@ const mid = new Date(Date.parse(DATE + 'T00:00:00Z') + nyOffset(DATE) * 3600e3);
 // 1. Just after midnight Eastern, viewed from Los Angeles (still the evening before there).
 {
   const { page, errors } = await open(new Date(mid.getTime() + 5 * 60e3).toISOString(), 'America/Los_Angeles');
+  // Start page: must show the title, then the Play button starts the game.
+  const intro = await page.evaluate(() => { const e = document.getElementById('intro'); return e && !e.hidden ? e.innerText : null; });
+  if (!intro || !/Test Your Hobby Knowledge!/.test(intro)) fail.push('start page did not show');
+  if (await page.$('#play')) { await page.click('#play'); await new Promise(r => setTimeout(r, 200)); }
   const want = await page.evaluate(d => (window.DAYS && window.DAYS[d]) ? window.DAYS[d].cards.map(c => c.name) : null, DATE);
   if (!want) fail.push(`data/days.js has no entry for ${DATE}`);
   const names = [];
