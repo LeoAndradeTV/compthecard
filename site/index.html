@@ -214,6 +214,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 .dist .bars i.me{background:var(--acc)}
 .dist .bars i.me::after{content:"You";position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 12px/1 Inter,sans-serif;color:var(--acc)}
 .dist .ax{display:flex;justify-content:space-between;font-size:12px;color:#8c909c;margin-top:6px}
+.dist .curve{position:relative;height:120px}
+.dist .curve svg{width:100%;height:100%;display:block}
+.dist .curve path{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.35);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dist .curve b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--acc)}
+.dist .curve b span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 12px/1 Inter,sans-serif;color:var(--acc)}
+.dist small{display:block;margin-top:8px;color:#8c909c;font-size:13px}
 </style>
 </head>
 <body>
@@ -465,7 +471,8 @@ $('eg').innerHTML=[[1,'Exact'],[1.1,'10% off'],[1.5,'50% off'],[2,'Off by 2x'],[
 
 
 // Score distribution: save this player's score once, then show where it falls among today's players.
-const API='/api/scores';
+const API='/api/scores',MIN_REAL=30,EST_MEAN=3200,EST_SD=1200;
+const normCdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
 function playerId(){try{let p=localStorage.getItem('ctc-player');if(!p){p=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,'0')).join('').slice(0,20);localStorage.setItem('ctc-player',p)}return p}catch(e){return null}}
 async function loadDist(){
   const el=$('dist');if(!el||!dayKey||location.protocol==='file:')return;
@@ -473,13 +480,22 @@ async function loadDist(){
   try{
     let d;
     if(!S.posted&&pid){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({day:dayKey,player:pid,score:t})});if(r.ok){d=await r.json();S.posted=1;save()}}
-    if(!d){const r=await fetch(`${API}?day=${dayKey}&score=${t}`);if(!r.ok)return;d=await r.json()}
-    if(!d.total)return;
+    if(!d){const r=await fetch(`${API}?day=${dayKey}&score=${t}`).catch(()=>null);d=r&&r.ok?await r.json():{total:0}}
+    // Until enough collectors have played today, show an estimated bell curve instead of a sparse chart.
+    if((d.total||0)<MIN_REAL){
+      const pct=Math.round(100*normCdf((t-EST_MEAN)/EST_SD)),pts=[];
+      for(let x=0;x<=7000;x+=100)pts.push([x/7000*600,140-130*Math.exp(-(((x-EST_MEAN)/EST_SD)**2)/2)]);
+      const at=Math.max(0,Math.min(100,t/70));
+      el.innerHTML=`<h3>How you stack up</h3><p>You'd beat about ${pct}% of collectors.</p>
+      <div class="curve"><svg viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="Bell curve of scores from 0 to 7,000 with your score marked"><path d="M0 140 L${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')} L600 140 Z"/></svg><b style="left:${at}%"><span>You</span></b></div>
+      <div class="ax"><span>0</span><span>3,500</span><span>7,000</span></div><small>Estimated curve until ${MIN_REAL} collectors have played today.</small>`;
+    }else{
     const mx=Math.max(...d.buckets),mine=Math.min(d.buckets.length-1,Math.floor(t/d.bucket));
-    const pct=d.total>1?Math.round(100*d.below/(d.total-1)):100;
-    el.innerHTML=`<h3>How you stack up</h3><p>${d.total>1?`You beat ${pct}% of today's ${d.total.toLocaleString('en-US')} players.`:'You are the first to finish today.'}</p>
+    const pct=Math.round(100*d.below/(d.total-1));
+    el.innerHTML=`<h3>How you stack up</h3><p>You beat ${pct}% of today's ${d.total.toLocaleString('en-US')} players.</p>
       <div class="bars" role="img" aria-label="Today's scores from 0 to 7,000, your score is in the highlighted bar">${d.buckets.map((n,i)=>`<i class="${i===mine?'me':''}" style="height:${Math.max(2,Math.round(100*n/mx))}%"></i>`).join('')}</div>
       <div class="ax"><span>0</span><span>3,500</span><span>7,000</span></div>`;
+    }
     el.hidden=false;
   }catch(e){}
 }
