@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Put today's cards on the site. Run at midnight Eastern by .github/workflows/release.yml.
+"""Put the day's cards on the site. Run at 11:48 PM Eastern by .github/workflows/release.yml.
 
-  python3 -I tools/release.py            release today's Eastern date if it is queued
+  python3 -I tools/release.py            release the Eastern date it will be in LEAD minutes, if queued
+                                         (at 11:48 PM that is tomorrow, so the deploy is live by midnight)
   python3 -I tools/release.py 2026-12-18 release that date (for tests and catch-up)
 
 Moves queue/DATE.json (and any earlier dates still queued) into site/data/days.js,
 which keeps the last KEEP_DAYS days for practice rounds. Tomorrow's cards stay in
-queue/, which is never deployed, so nobody can see them early.
+queue/, which is never deployed. The page itself only shows a day from midnight Eastern.
 Prints "released DATE" or "nothing to release" and never fails on an empty queue.
 """
 import json, os, sys, datetime
@@ -16,10 +17,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "queue")
 DAYS_JS = os.path.join(ROOT, "site", "data", "days.js")
 KEEP_DAYS = 21
+# Leo (Dec 20): push at 11:48 PM Eastern, since the deploy takes about 10 minutes.
+LEAD = datetime.timedelta(minutes=15)
 
 
 def main():
-    today = sys.argv[1] if len(sys.argv) > 1 else datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    today = sys.argv[1] if len(sys.argv) > 1 else (datetime.datetime.now(ZoneInfo("America/New_York")) + LEAD).date().isoformat()
     datetime.date.fromisoformat(today)
     due = sorted(f[:-5] for f in os.listdir(QUEUE) if f.endswith(".json") and f[:-5] <= today) if os.path.isdir(QUEUE) else []
     if not due:

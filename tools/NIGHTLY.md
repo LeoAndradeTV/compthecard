@@ -1,9 +1,9 @@
 # Comp the Card nightly run (about 10 PM Eastern)
 
 Goal: by 11:30 PM Eastern, tomorrow's eight cards are committed to `queue/DATE.json` on `main`.
-At midnight Eastern, `.github/workflows/release.yml` runs `tools/release.py`, which moves them into
-`site/data/days.js`; the host redeploys `site/` and the page switches to them. `queue/` is never deployed,
-so tomorrow's answers stay private until midnight.
+At 11:48 PM Eastern (Leo, Dec 20), `.github/workflows/release.yml` runs `tools/release.py`, which moves them into
+`site/data/days.js`; the host redeploys `site/` (about 10 minutes) and the page switches to them at midnight.
+`queue/` is never deployed, so tomorrow's answers stay private until the 11:48 PM push.
 
 Repo: LeoAndradeTV/compthecard (private). Site: https://compthecard.gg (serves `site/`).
 HCI key is injected by the network proxy; never print or store it. HCI: 1 request/second; trial 200/day. A night uses ~40.
@@ -36,6 +36,6 @@ Card images are linked from Hobby Card Index (their terms: hotlink, don't copy),
 6. Test: `mkdir -p /tmp/pt && cd /tmp/pt && npm init -y >/dev/null && npm i puppeteer-core@23`, then from the repo
    `node tools/test_page.mjs DATE`. It must print "All page checks pass". Look at /tmp/compit-end.png.
 7. Commit `queue/DATE.json` and `tools/history.json` to `main` ("Queue DATE cards") and push. Do not touch
-   `site/data/days.js`; the midnight release does that. Never commit tools/next.json.
+   `site/data/days.js`; the 11:48 PM release does that. Never commit tools/next.json.
 8. Report: DATE, the eight cards with values, anything swapped and why, the commit. If any step failed and could not
    be fixed by 11:45 PM Eastern, push nothing (the site keeps showing the latest day) and say what failed.

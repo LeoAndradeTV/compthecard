@@ -1,13 +1,15 @@
 name: Release today's cards
 
-# Midnight Eastern is 05:00 UTC in winter and 04:00 UTC in summer. Run at both,
-# plus two catch-up runs in case GitHub starts a scheduled run late or skips it.
-# The script only releases what is due, so extra runs do nothing.
+# Leo (Dec 20): push at 11:48 PM Eastern so the ~10 minute deploy is live by midnight.
+# 11:48 PM Eastern is 04:48 UTC in winter and 03:48 UTC in summer. Run at both, plus two
+# catch-up runs in case GitHub starts a scheduled run late or skips it. release.py releases
+# the date it will be 15 minutes from now, so the off-season run and extra runs do nothing.
+# The page itself still switches to the new cards at midnight Eastern, not before.
 on:
   schedule:
-    - cron: "0 4 * * *"
-    - cron: "0 5 * * *"
-    - cron: "20 5 * * *"
+    - cron: "48 3 * * *"
+    - cron: "48 4 * * *"
+    - cron: "15 5 * * *"
     - cron: "0 6 * * *"
   workflow_dispatch:
 
@@ -23,8 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Move today's queued cards onto the site
-        run: python3 -I tools/release.py
+      - name: Move the coming day's queued cards onto the site
+        run: python3 -I tools/release.py | tee /tmp/release.log
       - name: Commit
         run: |
           if git diff --quiet && git diff --cached --quiet && [ -z "$(git status --porcelain)" ]; then
@@ -33,5 +35,5 @@ jobs:
           git config user.name "comp-the-card-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A site/data queue
-          git commit -m "Release $(TZ=America/New_York date +%F) cards"
+          git commit -m "Release $(grep -o 'released [0-9-]*' /tmp/release.log | tail -1 | cut -d' ' -f2) cards"
           git push
