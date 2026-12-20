@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put today's seven on the site. Run at midnight Eastern by .github/workflows/release.yml.
+"""Put today's cards on the site. Run at midnight Eastern by .github/workflows/release.yml.
 
   python3 -I tools/release.py            release today's Eastern date if it is queued
   python3 -I tools/release.py 2026-12-18 release that date (for tests and catch-up)
