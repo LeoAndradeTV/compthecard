@@ -465,5 +465,244 @@ window.DAYS={
     "sub": "Alternate Art"
    }
   ]
+ },
+ "2026-12-20": {
+  "asOf": "2026-12-20",
+  "cards": [
+   {
+    "id": "d20261220-1",
+    "g": "op",
+    "k": "One Piece",
+    "name": "Trafalgar Law",
+    "set": "2022 One Piece Romance Dawn",
+    "num": "OP01-047",
+    "v": 154,
+    "vol": 196,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=z4A3tkUNBCeY2PNz-V70sEivUrlR1MLCL5BA_6z3jcxfkPYXycFyLQV8BDD_vSgoZfHIbbr4LYSBZO8JyPztX-urIHg8R110QkGzMQwEBqFjMbqBI1d33ms2AztkKREK1mM5CS93VKiJbmT-6jrBLNFpHgSMYQzaOem1hJON60K-z5BrQlq899FUxXIEXS1yBRb_cuLOjkkkfD_0cdOreardOL511tEdTrs&c=3886821&a=3370.HaY04rnI-Z",
+    "f": [
+     "Trafalgar Law of the Heart Pirates, from Romance Dawn (OP-01), released in English on December 2, 2022. He is a Blocker whose On Play effect returns a Character to hand.",
+     "The regular Law is one of just 10 Super Rares in Romance Dawn. He was later reprinted in One Piece Card The Best, a different and cheaper card.",
+     "A PSA 9 costs about four times an ungraded copy. A PSA 10 adds roughly half again."
+    ],
+    "src": [
+     [
+      "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+      "https://onepiece.limitlesstcg.com/cards/en/OP01-047"
+     ],
+     [
+      "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+      "https://onepiece.limitlesstcg.com/cards/en/OP01-047"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3886821"
+     ]
+    ],
+    "hci": 3886821,
+    "hciUrl": "https://hobbycardindex.com/cards/3886821",
+    "grade": "PSA 9",
+    "gl": "Mint",
+    "sub": "Alternate Art"
+   },
+   {
+    "id": "d20261220-2",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Jayden Daniels",
+    "set": "2024 Panini Prizm",
+    "num": "#347",
+    "v": 187.82,
+    "vol": 196,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=YG3kMTDUp09A2DhdTo_9auNJak2XgUwVcXXC8TFKNDovUlCdo3fPtG1MD5K05bPGtCPWZdRWAZfHCKP7Xki_YHqBvPdFqQstXtSqwGRJh7sUNMRXH2zF7sFT-SjiPJ0whmsoN4lEBvmJHD1tztiQOIhjibFR8gD2viA&c=1398105&a=3370.HaY04rnI-Z",
+    "f": [
+     "Washington took Daniels 2nd overall in 2024. He set the rookie QB rushing record with 891 yards and won Offensive Rookie of the Year with 49 of 50 first-place votes.",
+     "This is the Pink Prizm, one of many unnumbered color parallels of his base rookie, #347 among the 100 rookies (#301-400) in 2024 Prizm.",
+     "A PSA 10 sells for about ten times an ungraded copy and about five times a PSA 9. Think a nice dinner out for two."
+    ],
+    "src": [
+     [
+      "https://www.nfl.com/_amp/commanders-qb-jayden-daniels-named-2024-ap-nfl-offensive-rookie-of-the-year"
+     ],
+     [
+      "https://www.checklistinsider.com/2024-panini-prizm-football?noamp=mobile"
+     ],
+     [
+      "https://hobbycardindex.com/cards/1398105"
+     ]
+    ],
+    "hci": 1398105,
+    "hciUrl": "https://hobbycardindex.com/cards/1398105",
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "team": "Washington Commanders",
+    "sub": "Pink Prizm Rookie"
+   },
+   {
+    "id": "d20261220-3",
+    "g": "op",
+    "k": "One Piece",
+    "name": "Sanji",
+    "set": "2024 One Piece Wings of the Captain",
+    "num": "OP06-119",
+    "v": 20.62,
+    "vol": 247,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=V72TGIi0pxrVhMGLByTLw74h497shsLCpRIZHVkR5_uTXJUGC9VFXPmKlCR1uUyJYLldouWhGjmPwGfcSO5_mlFuJno2DFiavzWM-M0I0THv4dljzHXVGXPi4DytMmSkEsjfZ_T1yk-XKfuVigNC6vCxE2Jq_XZDhgvMK08N&c=3888260&a=3370.HaY04rnI-Z",
+    "f": [
+     "Sanji from Wings of the Captain (OP-06), released in English on March 15, 2024. This is the alternate art version of his Secret Rare.",
+     "OP-06 has 126 card types but only 2 Secret Rares, and Sanji is one of them. This alternate art version is tracked as a card of its own.",
+     "Ungraded, about the price of a movie ticket and popcorn. A PSA 10 sells for about six and a half times more."
+    ],
+    "src": [
+     [
+      "https://en.onepiece-cardgame.com/products/boosters/op06.php",
+      "https://sportscardinvestor.com/cards/sanji-one-piece/2024-wings-of-the-captain-secret-rare-alternate-art-op06-119"
+     ],
+     [
+      "https://en.onepiece-cardgame.com/products/boosters/op06.php",
+      "https://sportscardinvestor.com/cards/sanji-one-piece/2024-wings-of-the-captain-secret-rare-op06-119"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3888260"
+     ]
+    ],
+    "hci": 3888260,
+    "hciUrl": "https://hobbycardindex.com/cards/3888260",
+    "raw": "Near Mint",
+    "sub": "Alternate Art"
+   },
+   {
+    "id": "d20261220-4",
+    "g": "op",
+    "k": "One Piece",
+    "name": "Kaido",
+    "set": "2023 One Piece Kingdoms of Intrigue",
+    "num": "OP04-044",
+    "v": 56,
+    "vol": 166,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=I2ANGJNYJCCMp6k3Ml1-3NA5AL7DcBFUH3sK6_54q4n2Fsw0wxfVcctEbNdqe5NYfBnLZc3rOiOw_CIkH5ubJIDN9kJzYsLZqTv9D9Mb3X2jOgACmHhIS3IsshQQZmx51o7oR4qWCNaO55ay3ReC9S-q5rXHCgYWyoC42SIV&c=3884867&a=3370.HaY04rnI-Z",
+    "f": [
+     "Kaido of the Four Emperors costs 10 to play and hits for 12000 power. When played, he can send up to two Characters back to their owners' hands.",
+     "A Super Rare, one of only 10 in Kingdoms of Intrigue, which came out in English on September 22, 2023 with 25 types of alt-art cards.",
+     "A PSA 10 sells for about ten times an ungraded copy and a bit over double a PSA 9."
+    ],
+    "src": [
+     [
+      "https://scrydex.com/onepiece/cards/kaido/OP04-044"
+     ],
+     [
+      "https://scrydex.com/onepiece/cards/kaido/OP04-044",
+      "https://en.onepiece-cardgame.com/products/boosters/op04.php"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3884867"
+     ]
+    ],
+    "hci": 3884867,
+    "hciUrl": "https://hobbycardindex.com/cards/3884867",
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Alternate Art"
+   },
+   {
+    "id": "d20261220-5",
+    "g": "op",
+    "k": "One Piece",
+    "name": "Shanks",
+    "set": "2022 One Piece Romance Dawn",
+    "num": "OP01-120",
+    "v": 175,
+    "vol": 309,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=WX9g8eBhHnbBWWeJXeF0oxtQJT1iARxPTm2jbbh6EvIgpH-eLV35PaW8flgVXdxOy5erU5k-NtwVCYpiQ2WhPr_gIkAD57WdcgykWaHasuJ2PB9hNfnRWzMx0-QaCKAx6-mUJVSnjnf-DHiS0jkWm04O1NN8P-y4C_CcouBWMyphoetzkoWCQKit1YWm__u9YuC2A6Yp36MGQF2iDIdWzkn-HS8p0PLD5mw&c=3886799&a=3370.HaY04rnI-Z",
+    "f": [
+     "Shanks of the Four Emperors costs 9, swings for 10000 power and has Rush. When he attacks, Blockers with 2000 power or less can't stop him.",
+     "One of only 2 Secret Rares in Romance Dawn (OP-01), released in English on December 2, 2022. A manga-panel version of this same card sells for thousands.",
+     "A PSA 10 costs about two and a half times an ungraded copy, and a bit over double a PSA 9."
+    ],
+    "src": [
+     [
+      "https://onepiece.limitlesstcg.com/cards/en/OP01-120"
+     ],
+     [
+      "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+      "https://onepiece.limitlesstcg.com/cards/en/OP01-120"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3886799"
+     ]
+    ],
+    "hci": 3886799,
+    "hciUrl": "https://hobbycardindex.com/cards/3886799",
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Alternate Art"
+   },
+   {
+    "id": "d20261220-6",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Dan Marino",
+    "set": "1984 Topps",
+    "num": "#123",
+    "v": 551.5,
+    "vol": 3110,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=wgA8_gZ6u1lydlrpToXeLfS2I8GaQCqyKrqSmKxh45KSpsIo7qdwh8SAgKQw1kcK5X0ySI3Uia2J9L8x6tCk4-w5ykPq6Cs_TfJ43a6SonjVZ1Uu7ddSzN_LgaOIXLKbS6FggIr32Ll6R1WxZ9RgMVOE7YU5sycfVs3J2_k2&c=891531&a=3370.HaY04rnI-Z",
+    "f": [
+     "Miami took Marino 27th overall in 1983, after five other quarterbacks. In 1984 he threw for 5,084 yards and 48 touchdowns, both NFL records, and won MVP.",
+     "One of three keys to 1984 Topps, with the Elway and Dickerson rookies. Copies are often off-center and the corners wear easily, so sharp ones are scarce.",
+     "A PSA 9 costs about twelve times an ungraded copy, and a PSA 10 jumps about twelve times again."
+    ],
+    "src": [
+     [
+      "https://www.profootballhof.com/players/dan-marino/biography/"
+     ],
+     [
+      "https://www.oldsportscards.com/dan-marino-rookie-card/",
+      "https://www.beckett.com/news/daily-1984-topps-dan-marino-rc/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/891531"
+     ]
+    ],
+    "hci": 891531,
+    "hciUrl": "https://hobbycardindex.com/cards/891531",
+    "grade": "PSA 9",
+    "gl": "Mint",
+    "team": "Miami Dolphins",
+    "sub": "Rookie Card"
+   },
+   {
+    "id": "d20261220-7",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Snorlax",
+    "set": "1999 Pokemon Jungle",
+    "num": "#11/64",
+    "v": 2924.91,
+    "vol": 580,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=-61z7NFhiYi9ZvwVT1kzT9QHWHe1FwQ25weRjlaxzCgx34FWDf2nLSBH8wvzOnS40Afdjv4MqDdZI3ROYJLfdONcqhvF5ib-nLtiQe_Ub8ke1ySGZWOUA5lU-rbWCan6PsZJXOGM4o08w0syWLJsrN0P20sgBK9t8lCzdMND-7hv_wzBHf89BPy49e96FwuNNcmHJkUrxE028S-8sAqnRwEbn378S5Koq9A&c=3515111&a=3370.HaY04rnI-Z",
+    "f": [
+     "Ken Sugimori drew this Snorlax for Jungle, released in English on June 16, 1999, two years after Japan. Its Thick Skinned power stops it from being put to sleep.",
+     "Holo #11 of 64. Jungle holos often come out of the pack with whitening or silvering, and the 1st Edition run reportedly sold out within two weeks.",
+     "A PSA 9 sells for about fourteen times an ungraded 1st Edition copy. A PSA 10 costs about fifteen times more again."
+    ],
+    "src": [
+     [
+      "https://bulbapedia.bulbagarden.net/wiki/Snorlax_(Jungle_11)",
+      "https://bulbapedia.bulbagarden.net/wiki/Jungle_(TCG)"
+     ],
+     [
+      "https://bulbapedia.bulbagarden.net/wiki/Jungle_(TCG)",
+      "https://www.psacard.com/articles/articleview/9327/psa-set-registry-collecting-1999-poke-mon-jungle-1st-edition-card"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3515111"
+     ]
+    ],
+    "hci": 3515111,
+    "hciUrl": "https://hobbycardindex.com/cards/3515111",
+    "grade": "PSA 9",
+    "gl": "Mint",
+    "sub": "1st Edition Holo"
+   }
+  ]
  }
 };
