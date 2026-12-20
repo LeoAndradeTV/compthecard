@@ -11,9 +11,10 @@ The key is never read, printed or stored here.
   python3 -I tools/daily.py stage tools/next.json DATE write queue/DATE.json (DATE = YYYY-MM-DD, Eastern)
 
 next.json is a list of exactly 7 picks written by the nightly run:
-  {"hci": 3528545, "gk": "loose"|"psa10"|"psa9"|..., "g": "sp"|"pk"|"mg"|"op", "year": 2023,
+  {"hci": 3528545, "gk": "loose"|"psa10"|"psa9"|..., "g": "sp"|"pk"|"mg"|"op"|"ms", "year": 2023,
    "name": "Charizard ex", "set": "2023 Scarlet & Violet 151", "num": "#199/165",
    "team": "...", "sub": "...",                       (optional)
+   "k": "Yu-Gi-Oh!",                                  (misc "ms" picks only: the game or set line)
    "f": ["story", "rarity/supply", "price nudge"],
    "src": [["https://..."], ["https://..."], []]}     sources that back each hint (the price hint is backed by the HCI value)
 
@@ -33,9 +34,14 @@ ORDER = ["psa7", "psa8", "psa9", "psa10"]
 GRADE = {"psa10": ("PSA 10", "Gem Mint"), "psa9": ("PSA 9", "Mint"), "psa8": ("PSA 8", "NM-MT"),
          "psa7": ("PSA 7", "NM"), "bgs10": ("BGS 9.5", "Gem Mint"), "cgc10": ("CGC 10", "Gem Mint"),
          "sgc10": ("SGC 10", "Gem Mint")}
-KIND = {"sp": "Sports", "pk": "Pokémon", "mg": "Magic", "op": "One Piece"}
-# Leo (Dec 18): categories fully random each day (any mix, even lopsided); skew modern (2010+),
-# with at least one and ideally two vintage cards (released before 2000) per day.
+KIND = {"sp": "Sports", "pk": "Pokémon", "mg": "Magic", "op": "One Piece", "ms": "Other"}
+# Leo (Dec 20): each slot is drawn with these odds, max 3 cards per category per day. When a category
+# can't be drawn (at its cap, or no vintage exists), its share is split evenly among the ones still open.
+# "ms" (miscellaneous) is any other card game or non-sport set: Yu-Gi-Oh!, Lorcana, Star Wars, Marvel...
+# A misc pick names its game in "k" (shown to players as the card's category).
+WEIGHT = {"sp": 0.35, "pk": 0.35, "mg": 0.125, "op": 0.125, "ms": 0.05}
+MAX_PER_KIND = 3
+# Leo (Dec 18): skew modern (2010+), with at least one and ideally two vintage cards (before 2000) per day.
 MODERN_FROM, VINTAGE_BEFORE = 2010, 2000
 NO_VINTAGE = {"op"}  # One Piece started in 2022
 
@@ -45,12 +51,25 @@ def plan(date):
     import random
     r = random.Random("compthecard-" + date)
     n_vintage = 2 if r.random() < 0.6 else 1
-    slots = []
+    slots, used = [], {g: 0 for g in KIND}
     for i in range(7):
         era = "vintage" if i < n_vintage else "modern"
-        cats = [g for g in KIND if not (era == "vintage" and g in NO_VINTAGE)]
-        slots.append({"g": r.choice(cats), "era": era})
+        odds = slot_odds(used, era)
+        x, g = r.random(), None
+        for g, w in odds.items():
+            x -= w
+            if x < 0:
+                break
+        used[g] += 1
+        slots.append({"g": g, "era": era})
     return slots
+
+
+def slot_odds(used, era):
+    """Each open category's chance for the next slot; closed ones' shares go evenly to the open ones."""
+    open_ = [g for g in KIND if used[g] < MAX_PER_KIND and not (era == "vintage" and g in NO_VINTAGE)]
+    spare = sum(WEIGHT[g] for g in KIND if g not in open_)
+    return {g: WEIGHT[g] + spare / len(open_) for g in open_}
 
 
 def era_of(year):
@@ -116,6 +135,9 @@ def check(picks, date=None):
         have = sorted((p.get("g"), era_of(int(p["year"])) if isinstance(p.get("year"), int) else "no year") for p in picks)
         if want != have:
             problems.append(f"picks don't match tonight's plan. Plan: {fmt(want)}. Picks: {fmt(have)}")
+    for g in KIND:
+        if sum(p.get("g") == g for p in picks) > MAX_PER_KIND:
+            problems.append(f"more than {MAX_PER_KIND} {KIND[g]} cards")
     if len({p.get("hci") for p in picks}) != len(picks):
         problems.append("the same card is picked twice")
     cutoff = (datetime.date.fromisoformat(date) if date else datetime.date.today()) - datetime.timedelta(days=NO_REPEAT_DAYS)
@@ -127,6 +149,8 @@ def check(picks, date=None):
                 problems.append(f"{tag}: missing {k}")
         if p.get("g") not in KIND:
             problems.append(f"{tag}: g must be one of {list(KIND)}")
+        if p.get("g") == "ms" and not (isinstance(p.get("k"), str) and 2 <= len(p["k"]) <= 24):
+            problems.append(f"{tag}: a misc pick needs k, the name of its game or set line (e.g. Yu-Gi-Oh!)")
         if p.get("hci") in recent:
             problems.append(f"{tag}: already used on {recent[p['hci']]}")
         f, src = p.get("f") or [], p.get("src") or []
@@ -190,7 +214,7 @@ def stage(path, date):
         except Exception:
             print(f"#{i}: image is not a picture"); sys.exit(1)
         im.save(os.path.join(PREVIEW, f"{date}-{i}.jpg"), quality=85)  # local copy for the contact sheet and the test only
-        out = {"id": f"d{date.replace('-', '')}-{i}", "g": p["g"], "k": KIND[p["g"]], "name": p["name"],
+        out = {"id": f"d{date.replace('-', '')}-{i}", "g": p["g"], "k": p["k"] if p["g"] == "ms" else KIND[p["g"]], "name": p["name"],
                "set": p["set"], "num": p.get("num", ""), "v": round(r["v"], 2), "vol": r["vol"],
                "img": c["imageUrl"], "f": p["f"], "src": p["src"], "hci": p["hci"], "hciUrl": c.get("hciUrl")}
         if p["gk"] == "loose":
