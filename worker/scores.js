@@ -1,8 +1,8 @@
 // today's score distribution for Comp the Card.
 // Uses the D1 database bound as DB in wrangler.jsonc.
-//   POST /api/scores  {day:"YYYY-MM-DD", player:"<random id>", score:0..7000}  saves one score per player per day
+//   POST /api/scores  {day:"YYYY-MM-DD", player:"<random id>", score:0..8000}  saves one score per player per day
 //   GET  /api/scores?day=YYYY-MM-DD&score=N                                     histogram + how many scored below N
-const BUCKET = 250, MAX = 7000, NB = MAX / BUCKET + 1;
+const BUCKET = 250, MAX = 8000, NB = MAX / BUCKET + 1;
 const DAY = /^\d{4}-\d{2}-\d{2}$/, PLAYER = /^[a-z0-9]{12,40}$/;
 
 const json = (body, status = 200, cache = "no-store") =>

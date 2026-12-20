@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comp the Card</title>
-<meta name="description" content="Seven trading cards a day. Guess what each one is worth today, from sports rookies to Pokémon, Magic and One Piece, graded and raw.">
+<meta name="description" content="Eight trading cards a day. Guess what each one is worth today, from sports rookies to Pokémon, Magic and One Piece, graded and raw.">
 <meta property="og:title" content="Comp the Card">
-<meta property="og:description" content="Seven cards a day. Guess what each one is worth.">
+<meta property="og:description" content="Eight cards a day. Guess what each one is worth.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -150,7 +150,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .row-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .next{margin:12px 0 0;color:var(--sm);font-size:14px}
 .next b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);border-top:1px solid var(--sl);padding-top:clamp(20px,3vw,32px)}
+.strip{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:clamp(8px,1.6vw,20px);border-top:1px solid var(--sl);padding-top:clamp(20px,3vw,32px)}
 @media(max-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}}
 .thumb{max-width:118px;width:100%}
 .cell{display:grid;gap:8px;align-content:start;font-size:13px;color:var(--sm);line-height:1.4}
@@ -238,7 +238,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 <section class="stage band"><div class="wrap" id="stage"></div></section>
 
 <section class="run band"><div class="wrap">
-  <div><h3 id="runTitle">Today's seven</h3><div class="rows" id="rows"></div></div>
+  <div><h3 id="runTitle">Today's eight</h3><div class="rows" id="rows"></div></div>
   <div class="how">
     <h3>How scoring works</h3>
     <ol>
@@ -248,7 +248,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
       <li>Each card has up to three hints: its story, how rare it is, then a nudge on price. They multiply that card's score by 0.75, then 0.5, then 0.25.</li>
     </ol>
     <div class="eg" id="eg"></div>
-    <p>Seven new cards every day at midnight Eastern, the same seven for every player.</p>
+    <p>Eight new cards every day at midnight Eastern, the same eight for every player.</p>
   </div>
 </div></section>
 </main>
@@ -307,13 +307,13 @@ const nice=v=>v<100?Math.max(1,Math.round(v)):v<1000?Math.round(v/5)*5:v<10000?M
 // Show and score the value at the same steps a guess can take, so a matching guess is exact.
 const LIVE=window.LIVE&&window.LIVE.cards||{};
 if(Object.keys(LIVE).length){for(let i=POOL.length-1;i>=0;i--){const l=LIVE[POOL[i].id];if(l&&l.v>0){POOL[i].v=nice(l.v);POOL[i].img=l.img}else POOL.splice(i,1)}}
-// Daily sets: data/days.js holds seven cards per Eastern date, written each night. The day turns at midnight Eastern for everyone.
+// Daily sets: data/days.js holds eight cards per Eastern date (seven before Dec 21, 2026), written each night. The day turns at midnight Eastern for everyone.
 const etDay=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const TODAY=etDay(new Date());
 const DAYS=window.DAYS||{};
 const dayKey=Object.keys(DAYS).filter(k=>k<=TODAY).sort().pop();
 const DAILY=dayKey?DAYS[dayKey].cards.map(c=>({...c,v:nice(c.v)})):null;
-// On the site, every card comes from data/days.js: today's seven, plus earlier days for practice rounds.
+// On the site, every card comes from data/days.js: today's eight, plus earlier days for practice rounds.
 if(Object.keys(DAYS).length){POOL.length=0;for(const k of Object.keys(DAYS).filter(k=>k<=TODAY).sort())for(const c of DAYS[k].cards)POOL.push({...c,v:nice(c.v)})}
 const PAST=POOL.filter(c=>!(DAILY||[]).some(d=>d.id===c.id));
 const BY=Object.fromEntries(POOL.map(c=>[c.id,c]));
@@ -326,11 +326,14 @@ const tierColor=['','var(--t1)','var(--t2)','var(--t3)','var(--t4)'];
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// A game is PER_DAY cards; days released before the switch to eight still play with their seven.
+const PER_DAY=8,WORD={7:'seven',8:'eight'};
+const N=()=>S.picks.length,word=()=>WORD[N()]||String(N()),MAXS=()=>N()*1000;
 function pickSeven(seed){
   const r=rng(seed*9973+7),by=g=>shuffle(POOL.filter(c=>c.g===g),r);
   const sp=by('sp'),pk=by('pk'),mg=by('mg'),op=by('op');
   const take=[sp[0],sp[1],pk[0],pk[1],mg[0],op[0]];
-  take.push(shuffle([sp[2],pk[2],mg[1],op[1]],r)[0]);
+  take.push(...shuffle([sp[2],pk[2],mg[1],op[1]],r).slice(0,PER_DAY-6));
   return shuffle(take,r).map(c=>c.id);
 }
 const utcDay=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
@@ -353,11 +356,11 @@ const hintText=(c,n)=>c.f[n];
 
 let S;
 function fresh(mode){
-  if(mode==='practice')return{mode,day:dayNo,picks:shuffle(PAST,rng(Math.floor(Math.random()*1e6)+1000)).slice(0,7).map(c=>c.id),i:0,g:[],h:[],t:toT(250)};
+  if(mode==='practice')return{mode,day:dayNo,picks:shuffle(PAST,rng(Math.floor(Math.random()*1e6)+1000)).slice(0,PER_DAY).map(c=>c.id),i:0,g:[],h:[],t:toT(250)};
   return{mode:'daily',day:dayNo,picks:DAILY?DAILY.map(c=>c.id):pickSeven(dayNo),i:0,g:[],h:[],t:toT(250)};
 }
 function save(){if(S.mode!=='daily')return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.day===dayNo&&x.picks?.length===7&&x.picks.every(id=>BY[id])){x.h=x.h||[];return x}}catch(e){}return null}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.day===dayNo&&x.picks?.length===(DAILY?DAILY.length:PER_DAY)&&x.picks.every(id=>BY[id])){x.h=x.h||[];return x}}catch(e){}return null}
 
 const guessVal=()=>nice(10**(S.t/100));
 const hintsAt=i=>S.h[i]||0;
@@ -370,17 +373,17 @@ function render(){
   const d=new Date(TODAY+'T12:00:00');
   $('day').textContent=(S.mode==='practice'?'Practice round · ':'No. '+S.day+' · ')+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   $('pips').innerHTML=S.picks.map((id,i)=>`<i class="pip ${S.g[i]!=null?'t'+tier(score(i)):i===S.i?'now':''}"></i>`).join('');
-  $('runTitle').textContent=S.mode==='practice'?'Practice seven':"Today's seven";
+  $('runTitle').textContent=S.mode==='practice'?'Practice '+word():"Today's "+word();
   $('rows').innerHTML=S.picks.map((id,i)=>{
     const c=BY[id],g=S.g[i];
     if(g==null)return `<div class="r wait"><span class="n">${i+1}</span><span class="t">${i===S.i?'Up now':'Hidden'}<small>${c.k}</small></span><span class="p">–</span><div class="bar"></div></div>`;
     const p=score(i),hn=hintNote(hintsAt(i));
     return `<div class="r"><span class="n">${i+1}</span><span class="t">${c.name} · ${c.set}${c.num?' '+c.num:''}<small>${c.grade||'Raw '+c.raw} · value ${money(c.v)} · you said ${money(g)}${hn?' · '+hn:''}</small></span><span class="p">${p}</span><div class="bar"><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></div></div>`;
   }).join('');
-  $('stage').classList.toggle('fin',S.i>=7);
-  if(S.i>=7)return renderEnd();
+  $('stage').classList.toggle('fin',S.i>=N());
+  if(S.i>=N())return renderEnd();
   const c=BY[S.picks[S.i]],done=S.g[S.i]!=null,h=hintsAt(S.i);
-  const head=`<div class="tag"><em>${c.k}</em><em>${c.grade?'Graded '+c.grade:'Raw, '+c.raw}</em><span>Card ${S.i+1} of 7</span></div>
+  const head=`<div class="tag"><em>${c.k}</em><em>${c.grade?'Graded '+c.grade:'Raw, '+c.raw}</em><span>Card ${S.i+1} of ${N()}</span></div>
     <h2>${c.name}</h2><div class="meta">${c.set}${c.num?' · '+c.num:''}${c.sub?' · '+c.sub:''}${c.grade?' · '+c.grade+' '+c.gl:''}</div>`;
   let body;
   if(!done){
@@ -449,18 +452,18 @@ async function doShare(){
   const all=msg+'\n'+SITE;
   try{await navigator.clipboard.writeText(all);out.textContent='Copied. Paste it anywhere.'}catch(e){out.textContent=all}
 }
-const rank=t=>t>=6300?'Expert appraiser':t>=5200?'Sharp dealer':t>=4000?'Seasoned collector':t>=2500?'Casual collector':'New to the hobby';
+const rank=x=>{const t=x*7/N();return t>=6300?'Expert appraiser':t>=5200?'Sharp dealer':t>=4000?'Seasoned collector':t>=2500?'Casual collector':'New to the hobby'};
 function renderEnd(){
   const t=total();
   $('stage').innerHTML=`<div class="end pop">
-   <div><div class="tag"><em>${S.mode==='practice'?'Practice round':'No. '+S.day}</em><span>All seven priced</span></div>
-    <div class="score">${t.toLocaleString('en-US')}<small> / 7,000</small></div><h2>${rank(t)}</h2></div>
-   <div><div class="row-btns"><button class="go" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share score</button>${PAST.length>=7?'<button class="ghost" id="pr">Practice round</button>':''}</div>
+   <div><div class="tag"><em>${S.mode==='practice'?'Practice round':'No. '+S.day}</em><span>All ${word()} priced</span></div>
+    <div class="score">${t.toLocaleString('en-US')}<small> / ${MAXS().toLocaleString('en-US')}</small></div><h2>${rank(t)}</h2></div>
+   <div><div class="row-btns"><button class="go" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share score</button>${PAST.length>=PER_DAY?'<button class="ghost" id="pr">Practice round</button>':''}</div>
     <p class="next" id="cpmsg" role="status"></p>
-    <p class="next">${S.mode==='practice'?'<button class="hbtn" id="back">Back to today\'s result</button>':'Next seven in <b id="cd"></b>'}</p></div>
+    <p class="next">${S.mode==='practice'?'<button class="hbtn" id="back">Back to today\'s result</button>':'Next '+WORD[PER_DAY]+' in <b id="cd"></b>'}</p></div>
    <div class="dist" id="dist" hidden></div>
   </div>
-  <div class="strip">${S.picks.map((id,i)=>{const c=BY[id],p=score(i),h=hintsAt(i);return `<div class="cell"><div class="thumb">${face(c)}</div><u><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></u><div><b style="color:${tierColor[tier(p)]}">${p}</b>${money(c.v)}<br>You: ${money(S.g[i])}${h?`<br>${h} hint${h>1?'s':''}`:''}</div></div>`}).join('')}</div>
+  <div class="strip" style="--n:${N()}">${S.picks.map((id,i)=>{const c=BY[id],p=score(i),h=hintsAt(i);return `<div class="cell"><div class="thumb">${face(c)}</div><u><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></u><div><b style="color:${tierColor[tier(p)]}">${p}</b>${money(c.v)}<br>You: ${money(S.g[i])}${h?`<br>${h} hint${h>1?'s':''}`:''}</div></div>`}).join('')}</div>
   <div class="learn"><h3>Behind Today's Cards</h3>${S.picks.map((id,i)=>{const c=BY[id],h=hintsAt(i);return `<div class="lrow"><div class="lhd"><span>${i+1}</span><div><b>${c.name}</b><i>${c.set}${c.num?' '+c.num:''} · ${c.grade||'Raw'} · ${money(c.v)}</i></div></div><ol>${c.f.map((f,n)=>`<li${n<h?' class="seen"':''}><span>Hint ${n+1}${n<h?' · used':''}</span>${f}</li>`).join('')}</ol></div>`}).join('')}</div>`;
   $('cp').onclick=doShare;
   if($('pr'))$('pr').onclick=()=>{S=fresh('practice');render();window.scrollTo({top:0,behavior:'smooth'})};
@@ -493,17 +496,18 @@ async function loadDist(){
     // Until enough collectors have played today, show an estimated bell curve instead of a sparse chart.
     if((d.total||0)<MIN_REAL){
       const pts=[];
-      for(let x=0;x<=7000;x+=100)pts.push([x/7000*600,140-130*Math.exp(-(((x-EST_MEAN)/EST_SD)**2)/2)]);
-      const at=Math.max(0,Math.min(100,t/70));
+      const M=MAXS(),mu=EST_MEAN*N()/7,sd=EST_SD*N()/7;
+      for(let x=0;x<=M;x+=100)pts.push([x/M*600,140-130*Math.exp(-(((x-mu)/sd)**2)/2)]);
+      const at=Math.max(0,Math.min(100,t/M*100));
       el.innerHTML=`<h3>How you stack up</h3><p>Here's where ${t.toLocaleString('en-US')} lands on the curve.</p>
-      <div class="curve"><svg viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="Bell curve of scores from 0 to 7,000 with your score marked"><path d="M0 140 L${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')} L600 140 Z"/></svg><b style="left:${at}%"><span>You</span></b></div>
-      <div class="ax"><span>0</span><span>3,500</span><span>7,000</span></div>`;
+      <div class="curve"><svg viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="Bell curve of scores from 0 to ${MAXS().toLocaleString('en-US')} with your score marked"><path d="M0 140 L${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')} L600 140 Z"/></svg><b style="left:${at}%"><span>You</span></b></div>
+      <div class="ax"><span>0</span><span>${(MAXS()/2).toLocaleString('en-US')}</span><span>${MAXS().toLocaleString('en-US')}</span></div>`;
     }else{
-    const mx=Math.max(...d.buckets),mine=Math.min(d.buckets.length-1,Math.floor(t/d.bucket));
+    const bk=d.buckets.slice(0,Math.floor(MAXS()/d.bucket)+1),mx=Math.max(1,...bk),mine=Math.min(bk.length-1,Math.floor(t/d.bucket));
     const pct=Math.round(100*d.below/(d.total-1));
     el.innerHTML=`<h3>How you stack up</h3><p>You beat ${pct}% of today's ${d.total.toLocaleString('en-US')} players.</p>
-      <div class="bars" role="img" aria-label="Today's scores from 0 to 7,000, your score is in the highlighted bar">${d.buckets.map((n,i)=>`<i class="${i===mine?'me':''}" style="height:${Math.max(2,Math.round(100*n/mx))}%"></i>`).join('')}</div>
-      <div class="ax"><span>0</span><span>3,500</span><span>7,000</span></div>`;
+      <div class="bars" role="img" aria-label="Today's scores from 0 to ${MAXS().toLocaleString('en-US')}, your score is in the highlighted bar">${bk.map((n,i)=>`<i class="${i===mine?'me':''}" style="height:${Math.max(2,Math.round(100*n/mx))}%"></i>`).join('')}</div>
+      <div class="ax"><span>0</span><span>${(MAXS()/2).toLocaleString('en-US')}</span><span>${MAXS().toLocaleString('en-US')}</span></div>`;
     }
     el.hidden=false;
   }catch(e){}
@@ -515,7 +519,7 @@ function showIntro(){
   if(fresh0){$('play').onclick=()=>{S.begun=1;save();showIntro();render();window.scrollTo({top:0})}}
 }
 function start(d){
-  if(!DAILY&&!PAST.length&&Object.keys(DAYS).length){$('stage').innerHTML='<p class="ask">The first seven cards arrive at midnight Eastern.</p>';return}
+  if(!DAILY&&!PAST.length&&Object.keys(DAYS).length){$('stage').innerHTML='<p class="ask">The first eight cards arrive at midnight Eastern.</p>';return}
   S=(d&&d.picks&&d.day===dayNo)?d:(load()||fresh('daily'));
   S.h=S.h||[];
   render();

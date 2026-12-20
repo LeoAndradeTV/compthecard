@@ -3,7 +3,7 @@
 //   node tools/test_page.mjs 2026-12-18      (after tools/daily.py stage ... 2026-12-18)
 // Builds a test copy of site/ in /tmp/ctc-test with queue/DATE.json released into it,
 // using the local preview pictures from stage instead of the linked ones.
-// Checks: no script errors, today's seven come from data/days.js for DATE,
+// Checks: no script errors, today's cards (eight; seven before Dec 21) come from data/days.js for DATE,
 // every card image loads, hints show, a full game reaches the end screen with
 // all hints listed, and the page still shows the previous day at 11:59 PM.
 import { createRequire } from 'module';
@@ -62,7 +62,7 @@ const mid = new Date(Date.parse(DATE + 'T00:00:00Z') + nyOffset(DATE) * 3600e3);
   const want = await page.evaluate(d => (window.DAYS && window.DAYS[d]) ? window.DAYS[d].cards.map(c => c.name) : null, DATE);
   if (!want) fail.push(`data/days.js has no entry for ${DATE}`);
   const names = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < (want || []).length; i++) {
     const st = await page.evaluate(() => ({ h2: document.querySelector('#stage h2')?.textContent, img: (() => { const im = document.querySelector('#stage .card img'); return im ? { ok: im.complete && im.naturalWidth > 0, src: im.getAttribute('src') } : null; })() }));
     if (!st.h2) { fail.push(`card ${i + 1}: no card on screen`); break; }
     names.push(st.h2);

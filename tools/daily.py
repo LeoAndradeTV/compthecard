@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Nightly Comp the Card refresh: turn 7 chosen cards into tomorrow's puzzle.
+"""Nightly Comp the Card refresh: turn 8 chosen cards into tomorrow's puzzle.
 
 Run from card-game/ in a cloud session whose environment injects the Hobby
 Card Index key as a network secret (host hobbycardindex.com, header X-API-Key).
 The key is never read, printed or stored here.
 
   python3 -I tools/daily.py probe "query" [category]   search HCI (category: pokemon, magic, one-piece, ...)
-  python3 -I tools/daily.py plan DATE                  tonight's random slots: a category and an era for each of the 7 cards
+  python3 -I tools/daily.py plan DATE                  tonight's random slots: a category and an era for each of the 8 cards
   python3 -I tools/daily.py check tools/next.json DATE fetch today's price for each pick, flag problems
   python3 -I tools/daily.py stage tools/next.json DATE write queue/DATE.json (DATE = YYYY-MM-DD, Eastern)
 
-next.json is a list of exactly 7 picks written by the nightly run:
+next.json is a list of exactly 8 picks written by the nightly run:
   {"hci": 3528545, "gk": "loose"|"psa10"|"psa9"|..., "g": "sp"|"pk"|"mg"|"op"|"ms", "year": 2023,
    "name": "Charizard ex", "set": "2023 Scarlet & Violet 151", "num": "#199/165",
    "team": "...", "sub": "...",                       (optional)
@@ -41,18 +41,19 @@ KIND = {"sp": "Sports", "pk": "Pokémon", "mg": "Magic", "op": "One Piece", "ms"
 # A misc pick names its game in "k" (shown to players as the card's category).
 WEIGHT = {"sp": 0.35, "pk": 0.35, "mg": 0.125, "op": 0.125, "ms": 0.05}
 MAX_PER_KIND = 3
+PER_DAY = 8  # Leo (Dec 20): eight cards a day, starting Dec 21, 2026
 # Leo (Dec 18): skew modern (2010+), with at least one and ideally two vintage cards (before 2000) per day.
 MODERN_FROM, VINTAGE_BEFORE = 2010, 2000
 NO_VINTAGE = {"op"}  # One Piece started in 2022
 
 
 def plan(date):
-    """The day's seven slots, drawn at random but the same every time for a given date."""
+    """The day's eight slots, drawn at random but the same every time for a given date."""
     import random
     r = random.Random("compthecard-" + date)
     n_vintage = 2 if r.random() < 0.6 else 1
     slots, used = [], {g: 0 for g in KIND}
-    for i in range(7):
+    for i in range(PER_DAY):
         era = "vintage" if i < n_vintage else "modern"
         odds = slot_odds(used, era)
         x, g = r.random(), None
@@ -128,8 +129,8 @@ def fmt(pairs):
 def check(picks, date=None):
     """Return (rows, problems). rows hold the live price data for each pick."""
     problems, rows = [], []
-    if len(picks) != 7:
-        problems.append(f"need 7 picks, have {len(picks)}")
+    if len(picks) != PER_DAY:
+        problems.append(f"need {PER_DAY} picks, have {len(picks)}")
     if date:
         want = sorted((x["g"], x["era"]) for x in plan(date))
         have = sorted((p.get("g"), era_of(int(p["year"])) if isinstance(p.get("year"), int) else "no year") for p in picks)
