@@ -329,7 +329,7 @@ function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const 
 // A game is PER_DAY cards; days released before the switch to eight still play with their seven.
 const PER_DAY=8,WORD={7:'seven',8:'eight'};
 const N=()=>S.picks.length,word=()=>WORD[N()]||String(N()),MAXS=()=>N()*1000;
-function pickSeven(seed){
+function pickDay(seed){
   const r=rng(seed*9973+7),by=g=>shuffle(POOL.filter(c=>c.g===g),r);
   const sp=by('sp'),pk=by('pk'),mg=by('mg'),op=by('op');
   const take=[sp[0],sp[1],pk[0],pk[1],mg[0],op[0]];
@@ -356,7 +356,7 @@ const hintText=(c,n)=>c.f[n];
 
 let S;
 function fresh(mode){
-  return{mode:'daily',day:dayNo,picks:DAILY?DAILY.map(c=>c.id):pickSeven(dayNo),i:0,g:[],h:[],t:toT(250)};
+  return{mode:'daily',day:dayNo,picks:DAILY?DAILY.map(c=>c.id):pickDay(dayNo),i:0,g:[],h:[],t:toT(250)};
 }
 function save(){if(S.mode!=='daily')return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.day===dayNo&&x.picks?.length===(DAILY?DAILY.length:PER_DAY)&&x.picks.every(id=>BY[id])){x.h=x.h||[];return x}}catch(e){}return null}
@@ -399,7 +399,7 @@ function render(){
     <div class="cmp">You guessed <b>${money(g)}</b>, ${Math.abs(r-1)<.005?'dead on':off}.</div>
     <div class="meter"><i id="mt" style="width:0;background:${tierColor[tier(p)]}"></i></div>
     <div class="ptsrow"><span>${closeWord(rp)}${h?`<small>${rp} × ${MULT[h]} for ${h} hint${h>1?'s':''}</small>`:''}</span><b>+${p}</b></div>
-    <button class="go" id="next">${S.i<6?'Next card':'See my score'}</button>
+    <button class="go" id="next">${S.i<N()-1?'Next card':'See my score'}</button>
     <p class="note">Fair market value from Hobby Card Index, ${asOf}.</p></div>`;
   }
   $('stage').innerHTML=`<div class="show"><div class="floor"></div>${cardHTML(c)}</div><div class="panel">${head}${body}</div>`;
