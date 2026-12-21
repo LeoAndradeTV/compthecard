@@ -6,7 +6,7 @@
   python3 -I tools/release.py 2026-12-18 release that date (for tests and catch-up)
 
 Moves queue/DATE.json (and any earlier dates still queued) into site/data/days.js,
-which keeps the last KEEP_DAYS days for practice rounds. Tomorrow's cards stay in
+which keeps the last KEEP_DAYS days. Tomorrow's cards stay in
 queue/, which is never deployed. The page itself only shows a day from midnight Eastern.
 Prints "released DATE" or "nothing to release" and never fails on an empty queue.
 """
