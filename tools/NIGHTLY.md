@@ -6,7 +6,7 @@ At 11:48 PM Eastern (Leo, Dec 20), `.github/workflows/release.yml` runs `tools/r
 `queue/` is never deployed, so tomorrow's answers stay private until the 11:48 PM push.
 
 Repo: LeoAndradeTV/compthecard (private). Site: https://compthecard.gg (serves `site/`).
-HCI key is injected by the network proxy; never print or store it. HCI: 1 request/second; trial 200/day. A night uses ~40.
+HCI and CardHedge keys are injected by the network proxy; PriceCharting's token is the PRICECHARTING_TOKEN environment variable. Never print or store any of them. HCI: 1 request/second; trial 200/day. A night uses ~40.
 Card images are linked from Hobby Card Index (their terms: hotlink, don't copy), never stored in the repo.
 
 ## Steps
@@ -24,11 +24,18 @@ Card images are linked from Hobby Card Index (their terms: hotlink, don't copy),
    Find HCI ids: `python3 -I tools/daily.py probe "query" [category]`. Categories: pokemon, magic-tcg, one-piece, yu-gi-oh
    (sports: leave it out). Prefer English printings. Need volume >= 50, grade prices in order, an image.
    The scan must show the bare card (a slab photo can't be cropped when linked), so check it in step 5.
+   Then find the same card on the other two price sources (Leo, Dec 21: HCI is not the only source of truth):
+   `python3 -I tools/daily.py probe-ch "query"` gives CardHedge's card_id ("ch"), and
+   `python3 -I tools/daily.py probe-pc "query"` gives PriceCharting's id ("pc"; add `sports` for sports cards, which
+   live on SportsCardsPro). Match the exact card: same year, set, number and parallel. When unsure, leave it out.
+   The answer is the median of the sources' prices at the pick's grade. `check` refuses a card whose sources are
+   more than 2x apart (usually a wrong id or parallel) and, when either extra source works tonight, a card priced by
+   fewer than 2 sources. If CardHedge and PriceCharting are both down, it warns and HCI alone is used.
 3. Write `tools/next.json` (format in tools/daily.py). `python3 -I tools/daily.py check tools/next.json DATE` shows each price and checks the slots.
 4. Three hints per card, Leo's rules: no price ranges in hints 1-2. Hint 1 = the story, hint 2 = rarity/supply,
    hint 3 = a price nudge by comparison ("about what a game console costs", "ten times the raw copy").
    FACT-CHECK every factual claim against a page you actually fetched tonight (WebSearch, then WebFetch); put the URLs
-   in src. Drop or reword anything you can't confirm. Price nudges must match tonight's HCI values; cite
+   in src. Drop or reword anything you can't confirm. Price nudges must match tonight's answer (the median `check` prints); cite
    https://hobbycardindex.com/cards/<id> for comparison prices. No `<`, `>`, `"` or backticks in any text.
 5. `python3 -I tools/daily.py stage tools/next.json DATE` (refuses on any problem; saves previews in /tmp/compit-preview).
    Make a contact sheet of the 8 previews with PIL and look at it: right card, bare card (not a slab), no watermark.
