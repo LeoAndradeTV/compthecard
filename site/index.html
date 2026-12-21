@@ -313,7 +313,7 @@ const TODAY=etDay(new Date());
 const DAYS=window.DAYS||{};
 const dayKey=Object.keys(DAYS).filter(k=>k<=TODAY).sort().pop();
 const DAILY=dayKey?DAYS[dayKey].cards.map(c=>({...c,v:nice(c.v)})):null;
-// On the site, every card comes from data/days.js: today's eight, plus earlier days for practice rounds.
+// On the site, every card comes from data/days.js: today's eight, plus earlier days.
 if(Object.keys(DAYS).length){POOL.length=0;for(const k of Object.keys(DAYS).filter(k=>k<=TODAY).sort())for(const c of DAYS[k].cards)POOL.push({...c,v:nice(c.v)})}
 const PAST=POOL.filter(c=>!(DAILY||[]).some(d=>d.id===c.id));
 const BY=Object.fromEntries(POOL.map(c=>[c.id,c]));
@@ -356,7 +356,6 @@ const hintText=(c,n)=>c.f[n];
 
 let S;
 function fresh(mode){
-  if(mode==='practice')return{mode,day:dayNo,picks:shuffle(PAST,rng(Math.floor(Math.random()*1e6)+1000)).slice(0,PER_DAY).map(c=>c.id),i:0,g:[],h:[],t:toT(250)};
   return{mode:'daily',day:dayNo,picks:DAILY?DAILY.map(c=>c.id):pickSeven(dayNo),i:0,g:[],h:[],t:toT(250)};
 }
 function save(){if(S.mode!=='daily')return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -371,9 +370,9 @@ const hintNote=n=>n?`${n} hint${n>1?'s':''}, ×${MULT[n]}`:'';
 
 function render(){
   const d=new Date(TODAY+'T12:00:00');
-  $('day').textContent=(S.mode==='practice'?'Practice round · ':'No. '+S.day+' · ')+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  $('day').textContent=('No. '+S.day+' · ')+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   $('pips').innerHTML=S.picks.map((id,i)=>`<i class="pip ${S.g[i]!=null?'t'+tier(score(i)):i===S.i?'now':''}"></i>`).join('');
-  $('runTitle').textContent=S.mode==='practice'?'Practice '+word():"Today's "+word();
+  $('runTitle').textContent="Today's "+word();
   $('rows').innerHTML=S.picks.map((id,i)=>{
     const c=BY[id],g=S.g[i];
     if(g==null)return `<div class="r wait"><span class="n">${i+1}</span><span class="t">${i===S.i?'Up now':'Hidden'}<small>${c.k}</small></span><span class="p">–</span><div class="bar"></div></div>`;
@@ -441,7 +440,7 @@ function lock(){
 const SITE='https://compthecard.gg';
 function share(){
   const t=total().toLocaleString('en-US');
-  return S.mode==='practice'?`I scored ${t} on a Comp the Card practice round. Have you comped today?`:`I scored ${t} today. Have you comped today?`;
+  return `I scored ${t} today. Have you comped today?`;
 }
 // Phones get the built-in share sheet (Messages, Copy, every app). Computers copy the message and link.
 async function doShare(){
@@ -456,18 +455,16 @@ const rank=x=>{const t=x*7/N();return t>=6300?'Expert appraiser':t>=5200?'Sharp 
 function renderEnd(){
   const t=total();
   $('stage').innerHTML=`<div class="end pop">
-   <div><div class="tag"><em>${S.mode==='practice'?'Practice round':'No. '+S.day}</em><span>All ${word()} priced</span></div>
+   <div><div class="tag"><em>No. ${S.day}</em><span>All ${word()} priced</span></div>
     <div class="score">${t.toLocaleString('en-US')}<small> / ${MAXS().toLocaleString('en-US')}</small></div><h2>${rank(t)}</h2></div>
-   <div><div class="row-btns"><button class="go" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share score</button>${PAST.length>=PER_DAY?'<button class="ghost" id="pr">Practice round</button>':''}</div>
+   <div><div class="row-btns"><button class="go" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share score</button></div>
     <p class="next" id="cpmsg" role="status"></p>
-    <p class="next">${S.mode==='practice'?'<button class="hbtn" id="back">Back to today\'s result</button>':'Next '+WORD[PER_DAY]+' in <b id="cd"></b>'}</p></div>
+    <p class="next">Next ${WORD[PER_DAY]} in <b id="cd"></b></p></div>
    <div class="dist" id="dist" hidden></div>
   </div>
   <div class="strip" style="--n:${N()}">${S.picks.map((id,i)=>{const c=BY[id],p=score(i),h=hintsAt(i);return `<div class="cell"><div class="thumb">${face(c)}</div><u><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></u><div><b style="color:${tierColor[tier(p)]}">${p}</b>${money(c.v)}<br>You: ${money(S.g[i])}${h?`<br>${h} hint${h>1?'s':''}`:''}</div></div>`}).join('')}</div>
   <div class="learn"><h3>Behind Today's Cards</h3>${S.picks.map((id,i)=>{const c=BY[id],h=hintsAt(i);return `<div class="lrow"><div class="lhd"><span>${i+1}</span><div><b>${c.name}</b><i>${c.set}${c.num?' '+c.num:''} · ${c.grade||'Raw'} · ${money(c.v)}</i></div></div><ol>${c.f.map((f,n)=>`<li${n<h?' class="seen"':''}><span>Hint ${n+1}${n<h?' · used':''}</span>${f}</li>`).join('')}</ol></div>`}).join('')}</div>`;
   $('cp').onclick=doShare;
-  if($('pr'))$('pr').onclick=()=>{S=fresh('practice');render();window.scrollTo({top:0,behavior:'smooth'})};
-  const bk=$('back');if(bk)bk.onclick=()=>{S=load()||fresh('daily');render()};
   tick();
   if(S.mode==='daily')loadDist();
 }
