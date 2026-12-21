@@ -1,6 +1,6 @@
 # Comp the Card
 
-A daily trading card price guessing game at https://compthecard.gg. Seven cards a day, sports, Pokémon,
+A daily trading card price guessing game at https://compthecard.gg. Eight cards a day, sports, Pokémon,
 Magic and One Piece, graded and raw. Guess what each one is worth today. Prices and card images come from
 [Hobby Card Index](https://hobbycardindex.com).
 

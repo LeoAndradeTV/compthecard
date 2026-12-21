@@ -4,7 +4,7 @@
 // Builds a test copy of site/ in /tmp/ctc-test with queue/DATE.json released into it,
 // using the local preview pictures from stage instead of the linked ones.
 // Checks: no script errors, today's cards (eight; seven before Dec 21) come from data/days.js for DATE,
-// every card image loads, hints show, a full game reaches the end screen with
+// every card image loads, hints show, the button says Next card until the last card, a full game reaches the end screen with
 // all hints listed, and the page still shows the previous day at 11:59 PM.
 import { createRequire } from 'module';
 import path from 'path';
@@ -76,6 +76,9 @@ const mid = new Date(Date.parse(DATE + 'T00:00:00Z') + nyOffset(DATE) * 3600e3);
     }
     await page.$eval('#gin', e => { e.value = '500'; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
     await page.click('#lock'); await new Promise(r => setTimeout(r, 150));
+    const label = await page.$eval('#next', e => e.textContent).catch(() => null);
+    const wantLabel = i < want.length - 1 ? 'Next card' : 'See my score';
+    if (label !== wantLabel) fail.push(`card ${i + 1}: button says "${label}", expected "${wantLabel}"`);
     const nx = await page.$('#next'); if (nx) { await nx.click(); await new Promise(r => setTimeout(r, 150)); }
   }
   if (want && JSON.stringify(names) !== JSON.stringify(want)) fail.push(`cards shown ${JSON.stringify(names)} are not ${DATE}'s ${JSON.stringify(want)}`);
