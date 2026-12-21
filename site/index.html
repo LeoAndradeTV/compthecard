@@ -220,6 +220,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 .dist .curve b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--acc)}
 .dist .curve b span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 12px/1 Inter,sans-serif;color:var(--acc)}
 .dist small{display:block;margin-top:8px;color:#8c909c;font-size:13px}
+/* daily streak (kept on this device) */
+.streak{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:15px;color:var(--sm)}
+.streak svg{color:var(--acc);flex:none}
+.streak b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.streak span+span::before{content:"";display:inline-block;width:1px;height:11px;background:rgba(255,255,255,.25);margin-right:10px}
+.intro .streak{margin:22px 0 0;font-size:16px;color:#c4c7d2}
+.intro .streak[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -234,6 +241,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
   <h1>Test Your Hobby Knowledge!</h1>
   <p>Comp each card from memory and see how you stack against other collectors</p>
   <button class="go" id="play">Play!</button>
+  <p class="streak" id="introStreak" hidden></p>
 </div></section>
 <section class="stage band"><div class="wrap" id="stage"></div></section>
 
@@ -354,6 +362,21 @@ function cardHTML(c){
 }
 const hintText=(c,n)=>c.f[n];
 
+// Daily streak, kept in this browser only: days in a row with all of the day's cards priced.
+// A day with no cards released doesn't break it, because "yesterday" is the previous day in DAYS.
+const SKEY='ctc-streak';
+const prevKey=dayKey?Object.keys(DAYS).filter(k=>k<dayKey).sort().pop():null;
+function getStreak(){try{const x=JSON.parse(localStorage.getItem(SKEY));if(x&&x.last)return{last:x.last,cur:x.cur|0,best:x.best|0}}catch(e){}return{last:null,cur:0,best:0}}
+function liveStreak(){const k=getStreak();return{...k,cur:(k.last===dayKey||(prevKey&&k.last===prevKey))?k.cur:0}}
+function recordStreak(){
+  if(!dayKey||S.mode!=='daily'||S.g.filter(g=>g!=null).length<N())return;
+  const k=getStreak();if(k.last===dayKey)return;
+  const cur=(prevKey&&k.last===prevKey)?k.cur+1:1;
+  try{localStorage.setItem(SKEY,JSON.stringify({last:dayKey,cur,best:Math.max(k.best,cur)}))}catch(e){}
+}
+const FLAME='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.6-.5 1.9-1.6 3.1-2.8 3.6.4-3.4-1-6.5-3.8-8.2.3 3.3-1.4 5.4-3 7.4C4.6 12 5 13.3 5 15.2 5 19.3 8 22 12 22z"/></svg>';
+const dayCount=n=>n+' day'+(n===1?'':'s');
+
 let S;
 function fresh(mode){
   return{mode:'daily',day:dayNo,picks:DAILY?DAILY.map(c=>c.id):pickDay(dayNo),i:0,g:[],h:[],t:toT(250)};
@@ -439,8 +462,8 @@ function lock(){
 }
 const SITE='https://compthecard.gg';
 function share(){
-  const t=total().toLocaleString('en-US');
-  return `I scored ${t} today. Have you comped today?`;
+  const t=total().toLocaleString('en-US'),k=liveStreak().cur;
+  return k>=2?`I scored ${t} today, ${k} days in a row. Have you comped today?`:`I scored ${t} today. Have you comped today?`;
 }
 // Phones get the built-in share sheet (Messages, Copy, every app). Computers copy the message and link.
 async function doShare(){
@@ -453,10 +476,11 @@ async function doShare(){
 }
 const rank=x=>{const t=x*7/N();return t>=6300?'Expert appraiser':t>=5200?'Sharp dealer':t>=4000?'Seasoned collector':t>=2500?'Casual collector':'New to the hobby'};
 function renderEnd(){
-  const t=total();
+  recordStreak();
+  const t=total(),st=liveStreak();
   $('stage').innerHTML=`<div class="end pop">
    <div><div class="tag"><em>No. ${S.day}</em><span>All ${word()} priced</span></div>
-    <div class="score">${t.toLocaleString('en-US')}<small> / ${MAXS().toLocaleString('en-US')}</small></div><h2>${rank(t)}</h2></div>
+    <div class="score">${t.toLocaleString('en-US')}<small> / ${MAXS().toLocaleString('en-US')}</small></div><h2>${rank(t)}</h2>${st.cur?`<div class="streak">${FLAME}<span><b>${dayCount(st.cur)}</b> in a row</span><span>Best <b>${dayCount(st.best)}</b></span></div>`:''}</div>
    <div><div class="row-btns"><button class="go" id="cp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share score</button></div>
     <p class="next" id="cpmsg" role="status"></p>
     <p class="next">Next ${WORD[PER_DAY]} in <b id="cd"></b></p></div>
@@ -513,6 +537,9 @@ function showIntro(){
   const fresh0=S.mode==='daily'&&!S.begun&&!S.g.length&&DAILY;
   $('intro').hidden=!fresh0;
   document.querySelectorAll('main>section:not(.intro)').forEach(x=>x.hidden=!!fresh0);
+  const st=liveStreak(),is=$('introStreak');
+  is.hidden=!(fresh0&&st.cur);
+  if(fresh0&&st.cur)is.innerHTML=`${FLAME}<span>You're on a <b>${st.cur}-day</b> streak. Keep it going.</span>`;
   if(fresh0){$('play').onclick=()=>{S.begun=1;save();showIntro();render();window.scrollTo({top:0})}}
 }
 function start(d){
