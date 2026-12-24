@@ -4,3 +4,5 @@
   Cache-Control: no-cache
 /data/*
   Cache-Control: no-cache
+/progress.js
+  Cache-Control: no-cache
