@@ -141,6 +141,92 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .ptsrow small{color:var(--sm);font-size:14px;margin-left:8px}
 .note{font-size:13px;color:var(--sm);margin-top:18px}
 
+/* level button in the header */
+.lvl{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:-8px 0;padding:0 12px;border:1px solid var(--sl);border-radius:8px;background:transparent;color:#fff;font:600 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lvl:hover{border-color:rgba(255,255,255,.45)}
+.lvl svg{width:18px;height:18px;color:var(--acc)}
+.lvl i{width:44px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.lvl i b{display:block;height:100%;background:var(--acc)}
+@media(max-width:640px){header .lvl{order:1;margin-left:auto}header .day{order:2}header .pips{order:3;flex:1 1 0}header .pip{flex:1;width:auto}header .logo+.day{flex:none}header .wrap::after{content:"";order:1;flex-basis:100%;height:0;margin-top:-8px}}
+
+/* achievement badges: small graded slabs */
+.bdg{--tc:#aeb3c2;flex:none;width:46px;height:60px;border-radius:6px;border:1px solid var(--tc);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));padding:3px;display:flex;flex-direction:column;color:var(--tc)}
+.bdg.t2{--tc:#6d8bff}.bdg.t3{--tc:#e0ad66}.bdg.t4{--tc:#f4f4f2;background:linear-gradient(150deg,#6d8bff66,#d9a45b55 50%,#e5534b55)}
+.bdg b{display:grid;place-items:center;height:15px;border-radius:3px;background:var(--tc);color:#0e0f13;font:700 10.5px/1 "Inter Tight",Inter,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
+.bdg svg{width:24px;height:24px;margin:auto}
+.bdg.off{--tc:#5b5f6c;background:none;border-style:dashed}
+.bdg.off b{background:#23252d;color:#9a9eab}
+
+/* XP on the end screen */
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);border-top:1px solid var(--sl);padding-top:clamp(20px,3vw,32px)}
+@media(max-width:760px){.xp{grid-template-columns:minmax(0,1fr)}}
+.xp h3{font-size:clamp(20px,2.4vw,24px);line-height:1.2}
+.xp dl{margin:14px 0 0;font-size:15px}
+.xp dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--sl);color:var(--sm)}
+.xp dd{margin:0;color:#fff;font-variant-numeric:tabular-nums}
+.xp dl .sum{border:0;color:#fff;font-weight:600}
+.lbar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:14px 0 8px}
+.lbar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.lsub{display:flex;justify-content:space-between;gap:12px;color:var(--sm);font-size:14px;margin:0;font-variant-numeric:tabular-nums}
+.xp .ghost{margin-top:20px}
+.xpnew{grid-column:1/-1}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 32px;margin:8px 0 0;padding:0;list-style:none}
+.agrid li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--sl);min-height:85px}
+.agrid li>div:last-child{flex:1}
+.agrid h4{margin:0;font:600 16px/1.3 Inter,sans-serif;color:#fff}
+.agrid p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--sm)}
+.agrid .off+div h4{color:#c4c7d2}
+.agrid .ft{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--sm);margin-top:5px;font-variant-numeric:tabular-nums}
+.agrid .ft em{font-style:normal;color:#aebcff}
+.agrid .pb{height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:7px}
+.agrid .pb i{display:block;height:100%;background:var(--acc)}
+
+/* achievements menu */
+.menu{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--stage);color:#fff;overflow-y:auto;overscroll-behavior:contain}
+.menu::backdrop{background:var(--stage)}
+.menu .top{position:sticky;top:0;z-index:2;background:var(--stage);border-bottom:1px solid var(--sl)}
+.menu .top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.menu .top h2{font-size:20px}
+.menu .x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;margin-right:-10px;border-radius:8px}
+.menu .x:hover{background:rgba(255,255,255,.08)}
+.menu .x:focus-visible{outline:2px solid var(--acc)}
+.menu .body{padding-block:clamp(22px,3.5vw,44px) 72px}
+.sumr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px clamp(28px,6vw,88px);align-items:end}
+@media(max-width:760px){.sumr{grid-template-columns:minmax(0,1fr)}}
+.sumr .bigl{font:600 clamp(40px,6vw,60px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em}
+.sumr .ttl{color:var(--sm);margin:6px 0 0;font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.facts dt{color:var(--sm);font-size:13px;line-height:1.35}
+.facts dd{margin:0 0 3px;font:600 24px/1.15 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.menu details{margin-top:24px;border-block:1px solid var(--sl);font-size:15px;color:var(--sm)}
+.menu summary{cursor:pointer;color:#fff;min-height:48px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"+";font-size:22px;color:var(--sm)}
+.menu details[open] summary::after{content:"\2013"}
+.menu details p{margin:0 0 12px;max-width:66ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0 0 16px;list-style:none;font-variant-numeric:tabular-nums}
+.steps b{color:#fff;font-weight:600;margin-right:6px}
+.steps .on,.steps .on b{color:#aebcff}
+.sec{font-size:20px;margin-top:36px}
+.sec small{color:var(--sm);font:500 14px/1 Inter,sans-serif;letter-spacing:0;margin-left:8px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px calc(-1*max(5vw,16px)) 0;padding:2px max(5vw,16px) 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#c4c7d2;font:500 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.chips button small{color:var(--sm);font-size:13px;margin-left:5px}
+.chips button[aria-pressed=true]{background:#fff;border-color:#fff;color:#0e0f13}
+.chips button[aria-pressed=true] small{color:#4a4d57}
+.none{color:var(--sm);margin:20px 0}
+body.locked{overflow:hidden}
+
+/* unlock notices */
+.toasts{position:fixed;z-index:9;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:grid;gap:8px;justify-items:end;pointer-events:none}
+.toast{display:flex;gap:12px;align-items:center;width:min(340px,100%);padding:10px 14px 10px 10px;border-radius:10px;background:#1a1c24;border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px -8px #000;color:#fff;transition:opacity .35s,transform .35s;animation:tin .35s cubic-bezier(.2,.9,.3,1)}
+.toast.bye{opacity:0;transform:translateY(-8px)}
+.toast small{display:block;color:var(--sm);font-size:13px;line-height:1.35}
+.toast strong{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.toast em{font-style:normal;margin-left:auto;padding-left:8px;font-size:14px;font-weight:600;color:#aebcff;white-space:nowrap}
+@keyframes tin{from{transform:translateY(-14px);opacity:0}}
+
 /* end */
 .stage .wrap.fin{grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.5vw,40px)}
 .end{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-end;justify-content:space-between}
@@ -234,6 +320,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
   <div class="logo"><i></i>Comp the Card</div>
   <div class="day" id="day"></div>
   <div class="pips" id="pips" aria-label="Progress"></div>
+  <button class="lvl" id="lvl" aria-haspopup="dialog"></button>
 </div></header>
 
 <main>
@@ -256,13 +343,20 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
       <li>Each card has up to three hints: its story, how rare it is, then a nudge on price. They multiply that card's score by 0.75, then 0.5, then 0.25.</li>
     </ol>
     <div class="eg" id="eg"></div>
+    <p>Every finished day earns XP. Higher scores earn more, and playing days in a row multiplies it.</p>
     <p>Eight new cards every day at midnight Eastern, the same eight for every player.</p>
   </div>
 </div></section>
 </main>
+<dialog class="menu" id="menu" aria-labelledby="menuT">
+  <div class="top band"><div class="wrap"><h2 id="menuT">Achievements</h2><button class="x" id="menuX" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>
+  <div class="body band"><div class="wrap" id="menuB"></div></div>
+</dialog>
+<div class="toasts" id="toasts" role="status"></div>
 <footer class="band"><div class="wrap">Prices are fair market values from <a href="https://hobbycardindex.com">Hobby Card Index</a>, based on recent sales, as of <span id="asof">the latest update</span>. Card images via Hobby Card Index. Hint facts are checked against published sources each night.</div></footer>
 
 <script src="data/days.js"></script>
+<script src="progress.js"></script>
 <script>
 {
 let POOL=[
@@ -377,6 +471,102 @@ function recordStreak(){
 const FLAME='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.6-.5 1.9-1.6 3.1-2.8 3.6.4-3.4-1-6.5-3.8-8.2.3 3.3-1.4 5.4-3 7.4C4.6 12 5 13.3 5 15.2 5 19.3 8 22 12 22z"/></svg>';
 const dayCount=n=>n+' day'+(n===1?'':'s');
 
+// XP and achievements (rules in progress.js), also kept in this browser only.
+const loadP=()=>{try{const p=CTC.parse(localStorage.getItem(CTC.PROGRESS_KEY));if(p)return p}catch(e){}return P||newP()};
+// First visit since achievements launched: a streak built before then still counts.
+function newP(){
+  const p=CTC.create(),k=getStreak();
+  if(k.best){p.s.streak=k.best;const n=k.best-(k.last===dayKey?1:0);if(n>0)p.s.games=n}
+  return p;
+}
+let P=null;
+// Record every locked guess, then the finished day, once each. Safe to call any number of times.
+function syncProgress(){
+  P=loadP();
+  if(!dayKey||S.mode!=='daily')return;
+  const lv=CTC.levelInfo(P.xp).level,got=[],same=P.cur&&P.cur.day===dayKey;
+  let n=same?P.cur.cards.length:0,changed=false;
+  for(;n<S.g.length&&S.g[n]!=null;n++){got.push(...CTC.addCard(P,dayKey,BY[S.picks[n]],{guess:S.g[n],raw:raw(n),pts:score(n),hints:hintsAt(n)}));changed=true}
+  if(n>=N()&&!P.cur.game){recordStreak();got.push(...CTC.addGame(P,dayKey,liveStreak()));changed=true}
+  if(!changed)return;
+  try{localStorage.setItem(CTC.PROGRESS_KEY,JSON.stringify(P))}catch(e){}
+  announce(got,lv);
+}
+const GLYPH={
+ games:'<rect x="4" y="6" width="11" height="15" rx="1.5"/><path d="M9 3h9.5A1.5 1.5 0 0 1 20 4.5V18"/>',
+ streaks:'<path d="M12 22c4 0 7-2.7 7-6.8 0-3.4-2.2-5.6-3.7-7.6-.5 1.9-1.6 3.1-2.8 3.6.4-3.4-1-6.5-3.8-8.2.3 3.3-1.4 5.4-3 7.4C4.6 12 5 13.3 5 15.2 5 19.3 8 22 12 22z"/>',
+ scores:'<path d="M3 20h18M6 16v-4M11 16V8M16 16V4"/>',
+ bulls:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/>',
+ hints:'<path d="M9 18h6M10 21h4M8.5 15a6.5 6.5 0 1 1 7 0c-.5.4-.5 1-.5 1.5H9c0-.5 0-1.1-.5-1.5z"/>',
+ sp:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.7 5.7c3.4 3.6 3.4 9 0 12.6M18.3 5.7c-3.4 3.6-3.4 9 0 12.6"/>',
+ pk:'<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',
+ mg:'<path d="M12 3l2.4 6.2L21 12l-6.6 2.8L12 21l-2.4-6.2L3 12l6.6-2.8z"/>',
+ op:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 14c0 4.5 3.5 7 8 7s8-2.5 8-7"/>',
+ ms:'<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>',
+ grades:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 8h14M9 14.5l2.2 2.2L15.5 12"/>',
+ money:'<path d="M12 2.5v19M16.5 6.5C15.5 5.4 14 5 12 5 9.5 5 7.5 6.2 7.5 8.5c0 4.8 9.5 2.2 9.5 7 0 2.3-2.2 3.5-5 3.5-2.2 0-4-.6-5-2"/>',
+ steady:'<path d="M3 12l5 5L21 5M3 20h18"/>',
+ levels:'<path d="M5 12l7-7 7 7M5 19l7-7 7 7"/>',
+ secret:'<path d="M8.5 9a3.5 3.5 0 1 1 5.3 3c-1.2.8-1.8 1.5-1.8 3"/><circle cx="12" cy="19" r=".6"/>'};
+const glyph=g=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[g]}</svg>`;
+const short=n=>n>=1e6?n/1e6+'M':n>=1e4?n/1e3+'K':n.toLocaleString('en-US');
+const badge=(a,on)=>`<div class="bdg t${a.tier}${on?'':' off'}" aria-hidden="true"><b>${a.secret&&!on?'?':a.goal===1?'\u2605':short(a.goal)}</b>${glyph(a.group)}</div>`;
+const dayText=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
+function achRow(a){
+  const on=P.a[a.id],hid=a.secret&&!on,v=CTC.have(P,a),t=CTC.TIERS[a.tier];
+  return `<li>${badge(a,on)}<div><h4>${hid?'Secret achievement':a.name}</h4><p>${hid?'Unlock it to find out what it is.':a.desc}</p>${on||a.goal===1?'':`<div class="pb"><i style="width:${v/a.goal*100}%"></i></div>`}<div class="ft"><span>${on?'Unlocked '+dayText(on):a.goal===1?'Locked':v.toLocaleString('en-US')+' of '+a.goal.toLocaleString('en-US')}</span><span>${t.name} · <em>${t.xp.toLocaleString('en-US')} XP</em></span></div></div></li>`;
+}
+const levelBar=l=>`<div class="lbar" role="img" aria-label="${l.into} of ${l.need} XP to level ${l.level+1}"><i style="width:${l.into/l.need*100}%"></i></div><p class="lsub"><span>${l.into.toLocaleString('en-US')} / ${l.need.toLocaleString('en-US')} XP</span><span>Level ${l.level+1} next</span></p>`;
+function renderLevel(){
+  const l=CTC.levelInfo(P.xp),n=Object.keys(P.a).length;
+  $('lvl').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4c0 3 1 5 3.5 5M17 5h3c0 3-1 5-3.5 5M12 14v4M8 21h8M9.5 21c0-2 1-3 2.5-3s2.5 1 2.5 3"/></svg>Level ${l.level}<i><b style="width:${l.into/l.need*100}%"></b></i>`;
+  $('lvl').setAttribute('aria-label',`Level ${l.level}, ${n} of ${CTC.ACH.length} achievements. Open achievements`);
+}
+let fGroup='all',fShow='all';
+function renderMenu(){
+  const l=CTC.levelInfo(P.xp),all=CTC.ACH,got=all.filter(a=>P.a[a.id]),st=liveStreak(),m=CTC.mult(st.cur),st1=P.s;
+  const near=all.filter(a=>!P.a[a.id]&&!a.secret&&a.goal>1&&a.stat!=='level'&&CTC.have(P,a)).sort((a,b)=>CTC.have(P,b)/b.goal-CTC.have(P,a)/a.goal).slice(0,3);
+  const of=g=>all.filter(a=>a.group===g),cnt=x=>`${x.filter(a=>P.a[a.id]).length}/${x.length}`;
+  const groups=CTC.GROUPS.filter(([g])=>fGroup==='all'||fGroup===g).map(([g,name])=>{const x=of(g),v=x.filter(a=>fShow==='all'||(fShow==='got')===!!P.a[a.id]);return v.length?`<h3 class="sec">${name}<small>${cnt(x)}</small></h3><ul class="agrid">${v.map(achRow).join('')}</ul>`:''}).join('');
+  const chip=(k,v,cur,label,n)=>`<button data-${k}="${v}" aria-pressed="${cur===v}">${label}${n?`<small>${n}</small>`:''}</button>`;
+  const step=(label,x,on)=>`<li${on?' class="on"':''}><b>×${x}</b>${label}</li>`,d=st.cur;
+  $('menuB').innerHTML=`<div class="sumr"><div><div class="bigl">Level ${l.level}</div><p class="ttl">${l.title} · ${P.xp.toLocaleString('en-US')} XP in total</p>${levelBar(l)}</div>
+   <dl class="facts"><div><dd>${got.length}<span style="color:var(--sm)">/${all.length}</span></dd><dt>Achievements</dt></div><div><dd>×${m}</dd><dt>${d?d+'-day streak':'No streak yet'}</dt></div><div><dd>${(st1.best||0).toLocaleString('en-US')}</dd><dt>Best score</dt></div><div><dd>${(st1.games||0).toLocaleString('en-US')}</dd><dt>Games played</dt></div><div><dd>${(st1.bulls||0).toLocaleString('en-US')}</dd><dt>Bullseyes</dt></div><div><dd>${st1.streak||0}</dd><dt>Longest streak</dt></div></dl></div>
+  <details><summary>How XP works</summary><p>Finishing the day's cards earns ${CTC.XP.game} XP, plus 1 XP for every ${CTC.XP.perPoints} points you score and ${CTC.XP.bullseye} XP for each bullseye. Your streak multiplies all of that.</p>
+   <ul class="steps">${step('day 1',1,d===1)}${step('day 2',1.1,d===2)}${step('day 3',1.2,d===3)}${step('0.1 more each day',CTC.mult(Math.min(10,Math.max(4,d))),d>3&&d<11)}${step('day 11',2,d>=11&&d<30)}${step('day 30',2.25,d>=30&&d<100)}${step('day 100',2.5,d>=100&&d<365)}${step('day 365',3,d>=365)}</ul>
+   <p>Achievements add XP on top: ${CTC.TIERS.slice(1).map(t=>`${t.name} ${t.xp.toLocaleString('en-US')}`).join(', ')}.</p><p>Your progress is saved in this browser, on this device.</p></details>
+  ${near.length?`<h3 class="sec">Closest to unlocking</h3><ul class="agrid">${near.map(achRow).join('')}</ul>`:''}
+  <h3 class="sec">All achievements<small>${got.length}/${all.length}</small></h3>
+  <div class="chips" id="cShow">${chip('s','all',fShow,'All')}${chip('s','got',fShow,'Unlocked')}${chip('s','not',fShow,'Locked')}</div>
+  <div class="chips" id="cGroup">${chip('g','all',fGroup,'Every category')}${CTC.GROUPS.map(([g,n])=>chip('g',g,fGroup,n,cnt(of(g)))).join('')}</div>
+  ${groups||`<p class="none">${fShow==='got'?'Nothing unlocked here yet.':'You have unlocked everything here.'}</p>`}`;
+  $('menuB').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.s)fShow=b.dataset.s;else fGroup=b.dataset.g;
+    const x=$('cGroup').scrollLeft,y=$('menu').scrollTop;renderMenu();$('cGroup').scrollLeft=x;$('menu').scrollTop=y;
+    $('menuB').querySelector(b.dataset.s?`[data-s=${b.dataset.s}]`:`[data-g=${b.dataset.g}]`).focus({preventScroll:true});
+  });
+}
+function openMenu(){P=loadP();renderMenu();document.body.classList.add('locked');$('menu').showModal();$('menu').scrollTop=0}
+$('lvl').onclick=openMenu;
+$('menuX').onclick=()=>$('menu').close();
+$('menu').onclose=()=>document.body.classList.remove('locked');
+// Notices slide in at the top and never block taps. Everything unlocked by one guess shares one notice.
+function toast(html,wait){setTimeout(()=>{const e=document.createElement('div');e.className='toast';e.innerHTML=html;$('toasts').append(e);setTimeout(()=>e.classList.add('bye'),4200);setTimeout(()=>e.remove(),4600)},wait)}
+function announce(ids,oldLevel){
+  const a=ids.map(i=>CTC.ACH_BY[i]).sort((x,y)=>y.tier-x.tier),l=CTC.levelInfo(P.xp),out=[],n=a.length;
+  if(n)out.push(`${badge(a[0],1)}<div><small>${n>1?n+' achievements':'Achievement'} unlocked</small><strong>${a[0].name}${n>1?` and ${n-1} more`:''}</strong></div><em>+${a.reduce((s,x)=>s+CTC.TIERS[x.tier].xp,0).toLocaleString('en-US')} XP</em>`);
+  if(l.level>oldLevel)out.push(`<div class="bdg t2" aria-hidden="true"><b>${l.level}</b>${glyph('levels')}</div><div><small>Level up</small><strong>You reached level ${l.level}</strong></div>`);
+  out.forEach((h,i)=>toast(h,500+i*350));
+}
+function xpPanel(){
+  const cur=P&&P.cur,g=cur&&cur.day===dayKey&&cur.game;if(!g)return '';
+  const f=n=>n.toLocaleString('en-US'),got=cur.got.map(i=>CTC.ACH_BY[i]).filter(Boolean),ax=got.reduce((n,a)=>n+CTC.TIERS[a.tier].xp,0),l=CTC.levelInfo(P.xp);
+  const row=(a,b,c)=>`<div${c?' class="sum"':''}><dt>${a}</dt><dd>${b}</dd></div>`;
+  return `<div class="xp"><div><h3>+${f(g.xp+ax)} XP today</h3><dl>${row('Finished the day','+'+g.base)}${row(`Score of ${f(g.total)}`,'+'+g.score)}${g.bulls?row(`${g.bulls} bullseye${g.bulls>1?'s':''}`,'+'+g.bull):''}${row(`${g.streak}-day streak`,'×'+g.mult)}${ax?row(`${got.length} achievement${got.length>1?'s':''}`,'+'+f(ax)):''}</dl></div>
+   <div><h3>Level ${l.level}, ${l.title.toLowerCase()}</h3>${levelBar(l)}<button class="ghost" id="openAch">See all achievements</button></div>
+   ${got.length?`<div class="xpnew"><h3>Unlocked today</h3><ul class="agrid">${got.slice().sort((a,b)=>b.tier-a.tier).slice(0,4).map(achRow).join('')}</ul>${got.length>4?`<p class="lsub" style="margin-top:14px">And ${got.length-4} more in your achievements.</p>`:''}</div>`:''}</div>`;
+}
+
 let S;
 function fresh(mode){
   return{mode:'daily',day:dayNo,picks:DAILY?DAILY.map(c=>c.id):pickDay(dayNo),i:0,g:[],h:[],t:toT(250)};
@@ -392,6 +582,7 @@ const total=()=>S.g.reduce((s,g,i)=>s+score(i),0);
 const hintNote=n=>n?`${n} hint${n>1?'s':''}, ×${MULT[n]}`:'';
 
 function render(){
+  syncProgress();renderLevel();
   const d=new Date(TODAY+'T12:00:00');
   $('day').textContent=('No. '+S.day+' · ')+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   $('pips').innerHTML=S.picks.map((id,i)=>`<i class="pip ${S.g[i]!=null?'t'+tier(score(i)):i===S.i?'now':''}"></i>`).join('');
@@ -476,7 +667,6 @@ async function doShare(){
 }
 const rank=x=>{const t=x*7/N();return t>=6300?'Expert appraiser':t>=5200?'Sharp dealer':t>=4000?'Seasoned collector':t>=2500?'Casual collector':'New to the hobby'};
 function renderEnd(){
-  recordStreak();
   const t=total(),st=liveStreak();
   $('stage').innerHTML=`<div class="end pop">
    <div><div class="tag"><em>No. ${S.day}</em><span>All ${word()} priced</span></div>
@@ -486,9 +676,11 @@ function renderEnd(){
     <p class="next">Next ${WORD[PER_DAY]} in <b id="cd"></b></p></div>
    <div class="dist" id="dist" hidden></div>
   </div>
+  ${xpPanel()}
   <div class="strip" style="--n:${N()}">${S.picks.map((id,i)=>{const c=BY[id],p=score(i),h=hintsAt(i);return `<div class="cell"><div class="thumb">${face(c)}</div><u><i style="width:${p/10}%;background:${tierColor[tier(p)]}"></i></u><div><b style="color:${tierColor[tier(p)]}">${p}</b>${money(c.v)}<br>You: ${money(S.g[i])}${h?`<br>${h} hint${h>1?'s':''}`:''}</div></div>`}).join('')}</div>
   <div class="learn"><h3>Behind Today's Cards</h3>${S.picks.map((id,i)=>{const c=BY[id],h=hintsAt(i);return `<div class="lrow"><div class="lhd"><span>${i+1}</span><div><b>${c.name}</b><i>${c.set}${c.num?' '+c.num:''} · ${c.grade||'Raw'} · ${money(c.v)}</i></div></div><ol>${c.f.map((f,n)=>`<li${n<h?' class="seen"':''}><span>Hint ${n+1}${n<h?' · used':''}</span>${f}</li>`).join('')}</ol></div>`}).join('')}</div>`;
   $('cp').onclick=doShare;
+  if($('openAch'))$('openAch').onclick=openMenu;
   tick();
   if(S.mode==='daily')loadDist();
 }
