@@ -5,7 +5,8 @@
 // using the local preview pictures from stage instead of the linked ones.
 // Checks: no script errors, today's cards (eight; seven before Dec 21) come from data/days.js for DATE,
 // every card image loads, hints show, the button says Next card until the last card, a full game reaches the end screen with
-// all hints listed, and the page still shows the previous day at 11:59 PM.
+// all hints listed, the page still shows the previous day at 11:59 PM, and a page left open past midnight
+// moves on to DATE's cards without cutting off a game under way.
 import { createRequire } from 'module';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -101,6 +102,40 @@ const mid = new Date(Date.parse(DATE + 'T00:00:00Z') + nyOffset(DATE) * 3600e3);
   if (first === today && same !== today) fail.push('the new day showed before midnight Eastern');
   if (errors.length) fail.push('script/console errors (before midnight): ' + errors.join(' | '));
   await page.close();
+}
+// 3. Pages left open from before midnight. The clock jumps by window.__skip; sessionStorage keeps it over the reload.
+{
+  const prev = Object.keys(days).filter(k => k < DATE).sort().pop();
+  const nap = ms => new Promise(r => setTimeout(r, ms));
+  if (prev && days[DATE]) for (const [what, skipMin, played, reloads] of [['start page', 5, 'no', true], ['finished game', 5, 'all', true], ['game under way', 5, 'one', false], ['game left for hours', 480, 'one', true]]) {
+    const page = await browser.newPage();
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.evaluateOnNewDocument(t => {
+      const D = Date;
+      if (!sessionStorage.off) { localStorage.clear(); sessionStorage.off = t - D.now(); }
+      const now = () => D.now() + Number(sessionStorage.off);
+      window.Date = class extends D { constructor(...a) { super(...(a.length ? a : [now()])); } static now() { return now(); } };
+    }, mid.getTime() - 60e3);
+    await page.goto('file://' + path.join(T, 'index.html'), { waitUntil: 'load' });
+    const state = () => page.evaluate(() => ({ day: document.getElementById('day').textContent, streak: localStorage.getItem('ctc-streak'), xp: localStorage.getItem('ctc-progress') }));
+    const guess = async () => { await page.click('#lock'); await nap(100); await page.click('#next'); await nap(100); };
+    if (played !== 'no') { await page.click('#play'); await nap(100); for (let i = 0; i < (played === 'all' ? days[prev].cards.length : 1); i++) await guess(); }
+    const a = await state();
+    await page.evaluate(m => { sessionStorage.off = Number(sessionStorage.off) + m * 60e3; }, skipMin);
+    await nap(2500);
+    const b = await state();
+    if ((a.day !== b.day) !== reloads) fail.push(`left open past midnight, ${what}: went from "${a.day}" to "${b.day}"`);
+    if (a.streak !== b.streak || (played === 'all' && (!a.streak || !a.xp || a.xp !== b.xp))) fail.push(`left open past midnight, ${what}: saved streak or XP changed`);
+    if (what === 'game under way') {
+      for (let i = 1; i < days[prev].cards.length; i++) await guess();
+      await nap(2500);
+      const end = await page.evaluate(() => document.body.innerText);
+      if (!/Behind Today/i.test(end) || !/new cards are ready/.test(end)) fail.push('game finished after midnight: results did not stay up');
+    }
+    if (errors.length) fail.push(`left open past midnight, ${what}: ` + errors.join(' | '));
+    console.log(`Left open past midnight, ${what}:`, a.day, '->', b.day);
+    await page.close();
+  }
 }
 await browser.close();
 if (fail.length) { console.log('\nFAILED:\n  ' + fail.join('\n  ')); process.exit(1); }

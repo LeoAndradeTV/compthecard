@@ -686,11 +686,24 @@ function renderEnd(){
 }
 function tick(){
   const el=$('cd');if(!el)return;
-  const n=new Date();if(etDay(n)!==TODAY){location.reload();return}
+  const n=new Date();if(etDay(n)!==TODAY){el.parentElement.textContent="Today's new cards are ready. Refresh the page to play.";return}
   const [h,mi,se]=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(n).split(':').map(Number);const s=Math.max(0,86400-(h*3600+mi*60+se));
   el.textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
 }
-setInterval(tick,1000);
+// A tab left open past midnight Eastern moves on to the new day's cards. A game under way is left
+// alone so it can be finished and its results read, unless the player has been away for half an hour.
+const AWAY_MS=30*60e3;
+let seenAt=Date.now(),lateGame=false;
+function rollDay(){
+  if(document.hidden)return;
+  const now=Date.now(),away=now-seenAt;seenAt=now;
+  if(!S||etDay(new Date(now))===TODAY)return;
+  if((S.begun||S.g.length)&&S.i<N())lateGame=true;
+  if(!lateGame||away>=AWAY_MS)location.reload();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)seenAt=Date.now();else rollDay()});
+window.addEventListener('pageshow',rollDay);
+setInterval(()=>{rollDay();tick()},1000);
 
 $('eg').innerHTML=[[1,'Exact'],[1.1,'10% off'],[1.5,'50% off'],[2,'Off by 2x'],[3,'Off by 3x']].map(([r,l])=>{const p=pts(r,1);return `<div><span>${l}</span><span style="width:${p/10}%"></span><b>${p}</b></div>`}).join('');
 
