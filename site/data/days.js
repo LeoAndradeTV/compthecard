@@ -2844,5 +2844,323 @@ window.DAYS={
     "raw": "Near Mint"
    }
   ]
+ },
+ "2026-12-28": {
+  "asOf": "2026-12-28",
+  "cards": [
+   {
+    "id": "d20261228-1",
+    "g": "ms",
+    "k": "Disney Lorcana",
+    "name": "Mickey Mouse, Steamboat Pilot",
+    "set": "2025 Disney Lorcana: Fabled",
+    "num": "#231/204",
+    "v": 1385.0,
+    "vol": 332,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=GQWoAACcaoeymQ9nTS7HiBAwniJAbik15MLOHd-lf--LlUX2T7XYe7oqPkwxLN-viV8ZuPRtNTq2m0PKxovvHQOefihDPjm-E1TFD90KgI6xabf5J5tqATo_YJHPm71b_QMmlUP10iM-NiiPXw9Yt0iKsN2yPovi4bQ&c=3953338&a=3370.HaY04rnI-Z",
+    "f": [
+     "This is Mickey as he looked in Steamboat Willie, the 1928 film considered his official debut. It was one of the first cartoons with synchronized sound, and it entered the US public domain in 2024.",
+     "Enchanted cards are full-art versions numbered past the end of the set. One count of 1,056 Fabled packs found 12 Enchanteds of any kind, about 1 in 88. This one is the priciest Mickey among them.",
+     "The regular version of this character sells for pocket change. This PSA 10 costs about twice what a PSA 9 does, but only about an eighth of the even rarer Iconic Mickey from the same set in PSA 10."
+    ],
+    "src": [
+     [
+      "https://en.wikipedia.org/wiki/Steamboat_Willie"
+     ],
+     [
+      "https://nerdsnack.com/lorcana-pull-rates/",
+      "https://nerdsnack.com/lorcana-iconic-cards-list/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3953338",
+      "https://hobbycardindex.com/cards/8323985",
+      "https://hobbycardindex.com/cards/3953334"
+     ]
+    ],
+    "hci": 3953338,
+    "hciUrl": "https://hobbycardindex.com/cards/3953338",
+    "comps": {
+     "hci": 1385.0,
+     "ch": 1829.2,
+     "pc": 1385.0
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Enchanted"
+   },
+   {
+    "id": "d20261228-2",
+    "g": "mg",
+    "k": "Magic",
+    "name": "Badgermole Cub",
+    "set": "2025 Avatar: The Last Airbender",
+    "num": "#167",
+    "v": 41.99,
+    "vol": 168,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=VU7g3PK1UJcenS2jsQp949EmDIRvPB7434VcOASNQw8UIIv_Zi9FbGWoIvNjOKiX9BMafuf23acLZdLhCU__GOp_95wa-CSUOE-PHj-lQJGEjrhxTPeqQNuQ6rdKks6Nf5zbAOn03nT-2ddFYPpdpp8TiUF_iHZd5KM&c=3549569&a=3370.HaY04rnI-Z",
+    "f": [
+     "This cute cub turned out to be too strong. It makes your creatures produce extra mana, and Wizards banned it from the Standard format in August 2026 and from Pioneer in November 2026.",
+     "It is a mythic rare from a 2025 crossover set. This is the ordinary version, and the same set also has it in foil and with borderless art, so there are several ways to own one.",
+     "It was selling for about $50 before the set was even out. The bans have not sunk it: this copy costs a little less than that, and the borderless version costs nearly twice as much."
+    ],
+    "src": [
+     [
+      "https://magic.wizards.com/en/news/announcements/banned-and-restricted-august-10-2026",
+      "https://www.magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026"
+     ],
+     [
+      "https://mtgrocks.com/badgermole-cub-mtg/",
+      "https://hobbycardindex.com/cards/3549569",
+      "https://hobbycardindex.com/cards/3549571",
+      "https://hobbycardindex.com/cards/3549572"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3549569",
+      "https://hobbycardindex.com/cards/3549571",
+      "https://mtgrocks.com/badgermole-cub-mtg/"
+     ]
+    ],
+    "hci": 3549569,
+    "hciUrl": "https://hobbycardindex.com/cards/3549569",
+    "comps": {
+     "hci": 41.99,
+     "ch": 42.71,
+     "pc": 41.99
+    },
+    "raw": "Near Mint"
+   },
+   {
+    "id": "d20261228-3",
+    "g": "ms",
+    "k": "Yu-Gi-Oh!",
+    "name": "Blue-Eyes White Dragon",
+    "set": "2022 Ghosts From the Past: The 2nd Haunting",
+    "num": "GFP2-EN175",
+    "v": 480.0,
+    "vol": 220,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=47yNt3vDf-ydRFtIK50KHP144GtQbfx9j-UK6RSDSFOwjmf4VeLv12PyTKhhWbCPnmX8_8Spci5CtFnANLJcY9a4GgZ7pf000KAaSX7T5Z_-N-GlRM5eqeDvxT25j1SUHmc_4mvwiDGhOI6pU5uGU52UgiiwrW7J6YElPFEqOjDqZvX0pjTiqpsSIyCR6ULM2OXPqs-_FPnfweqE9UVS_ZFf4Enz74H0TvE&c=3831968&a=3370.HaY04rnI-Z",
+    "f": [
+     "The pale, 3D-looking picture is what makes this a Ghost Rare. The style began with Rainbow Dragon in 2007, and this 2022 set gave the treatment to Blue-Eyes White Dragon.",
+     "In the old booster sets, Ghost Rares turned up in about 1 of every 288 packs. This set of 183 cards was kinder: Konami said they were twice as easy to pull as in the first Ghosts From the Past.",
+     "A PSA 9 like this costs roughly one and a half times an ungraded copy, and nearly twice a PSA 9 of the Dark Magician Girl Ghost Rare from the same set. A PSA 10 costs more than ten times as much."
+    ],
+    "src": [
+     [
+      "https://yugipedia.com/wiki/Ghost_Rare",
+      "https://www.misprint.com/posts/ghost-rare-cards-explained"
+     ],
+     [
+      "https://www.misprint.com/posts/ghost-rare-cards-explained",
+      "https://www.yugioh-card.com/en/products/ghosts_from_the_past_2022/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3831968",
+      "https://hobbycardindex.com/cards/3832005"
+     ]
+    ],
+    "hci": 3831968,
+    "hciUrl": "https://hobbycardindex.com/cards/3831968",
+    "comps": {
+     "hci": 480.0,
+     "pc": 480.0
+    },
+    "grade": "PSA 9",
+    "gl": "Mint",
+    "sub": "Ghost Rare"
+   },
+   {
+    "id": "d20261228-4",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Barry Sanders",
+    "set": "1989 Score",
+    "num": "#257",
+    "v": 2000.0,
+    "vol": 2610,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=knjBXKv19KaoHaKgBgd4Q1rpba1xMx7wsOPni1khTDoQORrak_i4_FN1-_LdCke39SUoGmamgytrBEuVLrnZdTs9otEkARERHRjvNGwb_MB3ac3pLsJwBaznyerEzHBy54OhOvbXHJRBcsIKD1gKbY-gUoipsh6vfCOMgZCz&c=1583845&a=3370.HaY04rnI-Z",
+    "f": [
+     "Detroit drafted him third overall in 1989. He played ten seasons, made the Pro Bowl in every one, won the 1997 MVP, then retired after the 1998 season. Score was the first brand to get his rookie card out.",
+     "Plenty were printed, but those green borders show every bit of wear. PSA has graded about 36,000 and only around 2,500 earned a 10, or 7 percent. PSA 8s and 9s make up most of the rest.",
+     "The last grade step is the big one. This PSA 10 costs about ten times as much as a PSA 9, and close to three times as much as a PSA 10 of Troy Aikman from the same set."
+    ],
+    "src": [
+     [
+      "https://www.oldsportscards.com/barry-sanders-rookie-card/",
+      "https://www.pressreader.com/usa/beckett-football/20190507/281479277920829"
+     ],
+     [
+      "https://www.oldsportscards.com/barry-sanders-rookie-card/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/1583845",
+      "https://hobbycardindex.com/cards/1584155"
+     ]
+    ],
+    "hci": 1583845,
+    "hciUrl": "https://hobbycardindex.com/cards/1583845",
+    "comps": {
+     "hci": 2000.0,
+     "ch": 2012.16,
+     "pc": 2000.0
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "team": "Detroit Lions",
+    "sub": "Rookie"
+   },
+   {
+    "id": "d20261228-5",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Mega Gardevoir ex",
+    "set": "2025 Mega Evolution",
+    "num": "#178/132",
+    "v": 230.38,
+    "vol": 1606,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=cCju3uH3oxtJcVHWjYL3t5_FO-6bYquo7uA7GrQ_JHDB1d6ol8lwhOYek-hCYot0kn4ABCgu-EUgxuqvv1H470Wkogkg0ACTUedZVy5tynXvG1Rz_UgHtYKZX6dGktB4uTu6Km6SmhN8m8T03g-yxidI0-BrY9voPr4&c=3518275&a=3370.HaY04rnI-Z",
+    "f": [
+     "This was the first Pokémon card illustrated by Raita Kazama, who had designed packaging for the card game before. Look around the Mega form and you can find Ralts, Kirlia and a regular Gardevoir with its eyes closed.",
+     "It is very hard to pull, at an estimated 1 in 1,010 packs. It grades well, though: PSA has graded about 21,000 and nearly 63 percent of them got a 10.",
+     "With so many perfect copies, the grade adds less than you might expect. This PSA 10 costs a bit less than twice an ungraded copy, and about double a PSA 9."
+    ],
+    "src": [
+     [
+      "https://kotaku.com/pokemon-tcg-mega-evolution-cards-price-mega-lucario-gardevoir-hyper-rare-2000633650/9"
+     ],
+     [
+      "https://cardcodex.com/pokemon/mega-evolution/mega-evolution-base/mega-gardevoir-ex-178-188-special-illustration-rare/?variant=holofoil"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3518275"
+     ]
+    ],
+    "hci": 3518275,
+    "hciUrl": "https://hobbycardindex.com/cards/3518275",
+    "comps": {
+     "hci": 230.38,
+     "ch": 228.07,
+     "pc": 238.75
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Special Illustration Rare"
+   },
+   {
+    "id": "d20261228-6",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Bulbasaur",
+    "set": "2023 Scarlet & Violet 151",
+    "num": "#166/165",
+    "v": 54.06,
+    "vol": 1032,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=JcsgJFLKl4TlnQ923QXa4CdEQnxXxz4t1OJ3jweqAepnoiZeGmhRTk7lbRuWWb1C4ZTsSgvhSDTqvT5t_QQJkJ7UFF1jYZaODTvAVxCh27jcUZazuCsD_HTPVMDzTTJPFHitgsku1LrY7-l9j_mOxfTUOnQBlvNLLofK1OGwiel1uchplLI9m1KHsYAuGD_mwSb6n61A0A3fHRZUUNAKCVSIFzXsrCAyOKM&c=3528533&a=3370.HaY04rnI-Z",
+    "f": [
+     "Yoriyuki Ikegami, a fairly new Pokémon card artist at the time, hid Bulbasaur in a pond scene packed with leaves. The very first Bulbasaur card was drawn by Mitsuhiro Arita.",
+     "Its number, 166 out of 165, means it sits past the end of the regular set. It is an estimated 1 in 188 packs, and about 27 percent of the 31,000 or so graded by PSA got a 10.",
+     "An early Kotaku price guide had it at $26, and it has roughly doubled since. It costs more than the matching Ivysaur, and a PSA 10 costs around five times as much as this ungraded copy."
+    ],
+    "src": [
+     [
+      "https://kotaku.com/pokemon-151-card-prices-tcg-1850953154/3"
+     ],
+     [
+      "https://cardcodex.com/pokemon/scarlet-violet/151/bulbasaur-166-165-illustration-rare/?variant=holofoil"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3528533",
+      "https://hobbycardindex.com/cards/3528666",
+      "https://kotaku.com/pokemon-151-card-prices-tcg-1850953154/3"
+     ]
+    ],
+    "hci": 3528533,
+    "hciUrl": "https://hobbycardindex.com/cards/3528533",
+    "comps": {
+     "hci": 54.06,
+     "ch": 51.27,
+     "pc": 54.55
+    },
+    "raw": "Near Mint",
+    "sub": "Illustration Rare"
+   },
+   {
+    "id": "d20261228-7",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Charizard",
+    "set": "2016 XY Evolutions",
+    "num": "#11/108",
+    "v": 202.49,
+    "vol": 2170,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=BSt_NqQwllyVJLJnZ2i9utDMyxMk9Vcg_ULxEnNfphgavCCD71ltOH0EOT8eI31YZXOcI4xU1HCjmHz2bN9eG74UQl4Bb-FlXIrS0yBYTAkLJ8M62xasGUYLrrYByxyACZzgPwN7XgPSzcBdEVHgyvcZZyHmveS8rdA&c=3479854&a=3370.HaY04rnI-Z",
+    "f": [
+     "The Evolutions set marked Pokémon's 20th anniversary by remaking Base Set cards with updated stats. Mitsuhiro Arita illustrated this Charizard, and its Fire Spin attack now does 200 damage.",
+     "PSA has graded about 54,000 of these. Around 24,000 are 9s like this one, but only about 600 are 10s, just over 1 percent. That is far below the average for the set.",
+     "One grade changes everything here. A PSA 10 costs more than forty times as much as this PSA 9, while this copy costs about three times an ungraded one."
+    ],
+    "src": [
+     [
+      "https://bulbapedia.bulbagarden.net/wiki/Evolutions_(TCG)",
+      "https://www.pokebeach.com/2016/09/20th-anniversary-set-evolutions",
+      "https://cardcodex.com/pokemon/xy/evolutions/charizard-11-108-rare-holo/?variant=holofoil"
+     ],
+     [
+      "https://cardcodex.com/pokemon/xy/evolutions/charizard-11-108-rare-holo/?variant=holofoil"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3479854"
+     ]
+    ],
+    "hci": 3479854,
+    "hciUrl": "https://hobbycardindex.com/cards/3479854",
+    "comps": {
+     "hci": 209.25,
+     "ch": 200.55,
+     "pc": 202.49
+    },
+    "grade": "PSA 9",
+    "gl": "Mint",
+    "sub": "Holo"
+   },
+   {
+    "id": "d20261228-8",
+    "g": "ms",
+    "k": "Riftbound",
+    "name": "Jinx, Loose Cannon",
+    "set": "2025 Riftbound: Origins",
+    "num": "#301/298",
+    "v": 70.1,
+    "vol": 402,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=kDwvlKuGqhD_2l6WrofcUxdLgc5xaLn4TaEMjE4mma494mFxg7iuSjMN3y0CexC4pL1X54zQlZ5K0nj1tw-Vt_fA0F-Q7PXWZummKDmY2K-FnQfiQakOJG9Fvwlzzoxws8eaYpy33epnW4MlfLghkabrT7UWN5vVGKI&c=18889794&a=3370.HaY04rnI-Z",
+    "f": [
+     "Riftbound is the League of Legends card game. For its first set, Riot artists each drew a favorite champion in their own style. Sean Yang drew Jinx, whose Chinese name translates to Loose Cannon.",
+     "The number 301 out of 298 marks it as an Overnumbered card, one of 12 in the set. Riot said one shows up in roughly every three boxes, and about one in ten of those carries the artist's signature in foil.",
+     "The signature makes a huge difference. A signed copy of this same card costs around twenty times as much as this unsigned, ungraded one, which is about the price of a new video game."
+    ],
+    "src": [
+     [
+      "https://playriftbound.com/en-us/news/announcements/collectability-in-riftbound-origins/",
+      "https://www.sheepesports.com/articles/riftbound-all-12-overnumbered-cards-revealed-by-riot-games-for-origins-set/en"
+     ],
+     [
+      "https://playriftbound.com/en-us/news/announcements/collectability-in-riftbound-origins/",
+      "https://www.sheepesports.com/articles/riftbound-all-12-overnumbered-cards-revealed-by-riot-games-for-origins-set/en"
+     ],
+     [
+      "https://hobbycardindex.com/cards/18889794",
+      "https://hobbycardindex.com/cards/18889796"
+     ]
+    ],
+    "hci": 18889794,
+    "hciUrl": "https://hobbycardindex.com/cards/18889794",
+    "comps": {
+     "hci": 70.1,
+     "ch": 69.33,
+     "pc": 70.1
+    },
+    "raw": "Near Mint",
+    "sub": "Overnumbered"
+   }
+  ]
  }
 };
