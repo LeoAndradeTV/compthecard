@@ -3476,5 +3476,321 @@ window.DAYS={
     "sub": "Rookie Card"
    }
   ]
+ },
+ "2026-12-30": {
+  "asOf": "2026-12-30",
+  "cards": [
+   {
+    "id": "d20261230-1",
+    "g": "op",
+    "k": "One Piece",
+    "name": "Ace & Sabo & Luffy",
+    "set": "OP13 Carrying on His Will",
+    "num": "OP13-007",
+    "v": 13.57,
+    "vol": 507,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=6pSkft2pKyHTiJQ3-8oKkThhcycWTsJnnsNC2QuXANpdzPSyO40pUvpPTwLm3of8YMxxoKbWJitEsvzfJWthF7asuK1Aun6C3Xbr--r9yYHcFiXrcNiyC1Kh5_ptG3LAnv1iaMDp3Bmf-ED8jeKjNEsx1ok34bgr7Gk&c=3879971&a=3370.HaY04rnI-Z",
+    "f": [
+     "The three boys of the Goa Kingdom became brothers by sharing a stolen bottle of sake. This card, illustrated by otton, shows them as kids, grinning side by side.",
+     "It is the alternate art version of a Super Rare from the 3rd anniversary set of November 2025. Bandai does not publish pull rates, so nobody outside knows the exact odds.",
+     "The regular version costs pocket change, about a couple of dollars. The new artwork multiplies that several times, but this is still closer to lunch than to a night out."
+    ],
+    "src": [
+     [
+      "https://onepiece.fandom.com/wiki/Episode_496",
+      "https://onepiece.limitlesstcg.com/cards/OP13-007?v=1"
+     ],
+     [
+      "https://pokewallet.io/blog/one-piece-tcg-carrying-on-his-will-op13-guide-prices",
+      "https://en.onepiece-cardgame.com/products/boosters/op13.php"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3879970"
+     ]
+    ],
+    "hci": 3879971,
+    "hciUrl": "https://hobbycardindex.com/cards/3879971",
+    "comps": {
+     "hci": 13.57,
+     "ch": 18.52,
+     "pc": 13.57
+    },
+    "raw": "Near Mint",
+    "sub": "Alternate Art"
+   },
+   {
+    "id": "d20261230-2",
+    "g": "mg",
+    "k": "Magic",
+    "name": "Teferi's Protection",
+    "set": "Commander 2017",
+    "num": "#8",
+    "v": 41.39,
+    "vol": 171,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=W95AflIcM30dtDKcIBtFZVn7idXysjbIeujKp8LQkxy2sXW1zIwfb97_36RyRXXnqfrEUPjYIAdCS4dwRmJ10BD5yoKjt0nQVFE5eg-QMiBTecW5wEDkquGBpPsx6mrDu33BR9TndkIj6zXTdNgSNz_pWi2EWBJ_hLoTybM6_b_FPDSfEFwybH3PWXWpM4JStCcXnfaAdnSuyz14OdClzK4yvVfMKXfh0dM&c=3558690&a=3370.HaY04rnI-Z",
+    "f": [
+     "In Magic lore, Teferi phased his homeland Zhalfir out of time to save it from the Phyrexian Invasion. This spell lets you do the same trick, making your whole board vanish until your next turn.",
+     "This is the original 2017 printing, found in the vampire-themed Vampiric Bloodlust deck, one of four ready-made decks that year. It has been reprinted since, including in Double Masters 2022.",
+     "A one-card board saver that Commander players still pay up for. Think of a nice dinner for one, not a new game console."
+    ],
+    "src": [
+     [
+      "https://mtg.wiki/page/Teferi",
+      "https://mtg.wiki/page/C17"
+     ],
+     [
+      "https://mtg.wiki/page/C17",
+      "https://www.mtg.wtf/deck/c17/vampiric-bloodlust",
+      "https://aetherhub.com/Card/C17/Teferis-Protection/8"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3558690"
+     ]
+    ],
+    "hci": 3558690,
+    "hciUrl": "https://hobbycardindex.com/cards/3558690",
+    "comps": {
+     "hci": 40.09,
+     "pc": 42.69
+    },
+    "raw": "Near Mint"
+   },
+   {
+    "id": "d20261230-3",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Squirtle",
+    "set": "2023 Scarlet & Violet 151",
+    "num": "#170/165",
+    "v": 417.0,
+    "vol": 1243,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=-9kzCSYkjtj7jyAL6OBHJ1_8hYvq9_c4txRna04PaG6-aqzixy6Nuo6g8TqTdnRLJvbGIXReMOrqnnERog9GzYtMjuxCZA3aAodA-dB1DP3RM4LaooL2ywLd4ts1F0CZ8Pw7Lryibjh6i8FXYon-XedXNbk7FLHIT4jMUsvGdEFtSrWsUHK8BWMA_FqN4kN9BNL1DSHHFfVVIv2_S2c150FkxPcrPxJlUAU&c=3528842&a=3370.HaY04rnI-Z",
+    "f": [
+     "Mitsuhiro Arita drew the original Base Set Squirtle, and the Base Set Charizard too. More than two decades later he drew Squirtle again for this card, splashing in the surf.",
+     "Estimated at about 1 in every 188 packs, and hard to find flawless. Of roughly 37,000 copies PSA has graded, only about one in four earned a 10 like this one.",
+     "The perfect grade does the work here. A raw copy costs less than a fifth of this one, though a PSA 10 of the set's top Charizard ex still costs more than twice as much."
+    ],
+    "src": [
+     [
+      "https://bulbapedia.bulbagarden.net/wiki/Squirtle_(Base_Set_63)",
+      "https://bleedingcool.com/games/pokemon-trading-card-game-artist-spotlight-vintage-mitsuhiro-arita",
+      "https://cardcodex.com/pokemon/scarlet-violet/151/squirtle-170-165-illustration-rare/"
+     ],
+     [
+      "https://cardcodex.com/pokemon/scarlet-violet/151/squirtle-170-165-illustration-rare/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3528842",
+      "https://hobbycardindex.com/cards/3528545"
+     ]
+    ],
+    "hci": 3528842,
+    "hciUrl": "https://hobbycardindex.com/cards/3528842",
+    "comps": {
+     "hci": 417.0,
+     "ch": 415.84,
+     "pc": 417.0
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Illustration Rare"
+   },
+   {
+    "id": "d20261230-4",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Charles Barkley",
+    "set": "1986 Fleer",
+    "num": "#7",
+    "v": 1412.5,
+    "vol": 1183,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=Skx1CsvOX6pJ71iPCuLZiFQAkqBjVcbBjANbRnK4Zp-n25gMpx9aPwiyu5TmiRodElONoez3YQ0m-94NeU0xpjYA6oy0rs4fjV_gxNVaVKijpRypcS8xQPVJn8UnLGq8IPV151neP28WzmE98_jjegtU9Y1_BayZuhaKV-SZ&c=2486916&a=3370.HaY04rnI-Z",
+    "f": [
+     "Barkley's mainstream rookie card, from the same 1986 Fleer set as Michael Jordan's. In 1986-87 he made the first of 11 All-Star teams and led the league in rebounds at 14.6 a game.",
+     "The set has just 132 cards, and the colored borders chip easily. Of roughly 13,200 Barkley rookies graded by PSA, only about 1.9% earned a perfect 10. This one is a step below, a 9.",
+     "A Jordan rookie from this set in the same grade costs more than 25 times as much. This one is about what a high-end laptop costs."
+    ],
+    "src": [
+     [
+      "https://www.oldsportscards.com/charles-barkley-rookie-card/",
+      "https://www.oldsportscards.com/1986-fleer-basketball-cards",
+      "https://www.si.com/collectibles/inside-the-hobby/1986-fleer-charles-barkley-rookie-card"
+     ],
+     [
+      "https://www.oldsportscards.com/charles-barkley-rookie-card/",
+      "https://www.oldsportscards.com/1986-fleer-basketball-cards"
+     ],
+     [
+      "https://hobbycardindex.com/cards/2486981"
+     ]
+    ],
+    "hci": 2486916,
+    "hciUrl": "https://hobbycardindex.com/cards/2486916",
+    "comps": {
+     "hci": 1412.5,
+     "ch": 1298.21,
+     "pc": 1412.5
+    },
+    "grade": "PSA 9",
+    "gl": "Mint",
+    "team": "Philadelphia 76ers"
+   },
+   {
+    "id": "d20261230-5",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Gengar VMAX",
+    "set": "2021 Fusion Strike",
+    "num": "#271/264",
+    "v": 799.0,
+    "vol": 1680,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=WVVR_0kBRSLXluXkoGFpe5RSFUGTiKbv8axQS6UcJJm_qL1w2rux8sTLDFiD4BCO4ohv3hds0NZxLPL7x39GN7BRPeqlhDSOnk--VHk8iq7jaZD5isKQr4QMG5Ml5_TAxioZFbNlyqWVzGslyC0zSbXm6IPvtTrp_DM8vR6b91Twh_4SG1DZVIBLSDc5GIUtLzNbFpA0qNV1mL9yvoOb_64fNXSGHZ0CWHY&c=3482474&a=3370.HaY04rnI-Z",
+    "f": [
+     "Illustrator sowsow drew Gigantamax Gengar as a giant mouth swallowing a swirling pink vortex in front of a spooky town. One card guide calls it the undisputed top pull in Fusion Strike.",
+     "A secret rare, numbered 271 in a set that officially stops at 264. PSA has graded about 29,000 copies and a little over half came back a perfect 10. This one is ungraded.",
+     "The regular Gengar VMAX from the same set costs about a twentieth as much. This one runs close to three times the set's Espeon VMAX alternate art."
+    ],
+    "src": [
+     [
+      "https://rarecandy.com/blog/fusion-strike-top-10-cards-best-hits-and-chase-cards",
+      "https://bulbapedia.bulbagarden.net/wiki/Gengar_VMAX_(Fusion_Strike_271)"
+     ],
+     [
+      "https://cardcodex.com/pokemon/sword-shield/fusion-strike/gengar-vmax-271-264-rare-rainbow/",
+      "https://rarecandy.com/blog/fusion-strike-top-10-cards-best-hits-and-chase-cards"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3482473",
+      "https://hobbycardindex.com/cards/3482428"
+     ]
+    ],
+    "hci": 3482474,
+    "hciUrl": "https://hobbycardindex.com/cards/3482474",
+    "comps": {
+     "hci": 799.0,
+     "ch": 711.27,
+     "pc": 799.0
+    },
+    "raw": "Near Mint",
+    "sub": "Alternate Art Secret"
+   },
+   {
+    "id": "d20261230-6",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Joe Burrow",
+    "set": "2020 Panini Prizm",
+    "num": "#307",
+    "v": 151.82,
+    "vol": 2239,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=InDOkZgB33g380UGKTSgqrkgOwCOwSyPCUpbBKWg33ihnpD047xYcqGVv9_bIfmev43_K4hBo93wb3FNbDamEWFwtInQWbaM2jD2CtL1KJHEsCmpQcgicrBcU77HbqGNGiex0zSe5uJvWC4b8FYZ6_Ou479wby1OSlC-8H1Z&c=1497095&a=3370.HaY04rnI-Z",
+    "f": [
+     "Burrow won the Heisman and a national title at LSU, then went first overall in the 2020 draft. By his second season the Bengals had gone from 4-11-1 to the Super Bowl.",
+     "This is the plain base card from a 400-card set, and it is not scarce: PSA has graded about 7,800 copies a perfect 10. The rare versions are the numbered colors, down to a one-of-one.",
+     "Justin Herbert's base Prizm rookie from the same set costs a bit over a third as much in this grade. This one is about the price of a nice pair of sneakers."
+    ],
+    "src": [
+     [
+      "https://www.beckett.com/news/joe-burrow-rookie-card-rankings/",
+      "https://cgccards.com/news/article/10711/joe-burrow-rookie-cards"
+     ],
+     [
+      "https://cardladder.com/ladder/card/wXPVaCLK8QfK33iUtTSE",
+      "https://www.oldsportscards.com/2020-panini-prizm-football-cards/",
+      "https://www.beckett.com/news/joe-burrow-rookie-card-rankings/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/1498196"
+     ]
+    ],
+    "hci": 1497095,
+    "hciUrl": "https://hobbycardindex.com/cards/1497095",
+    "comps": {
+     "hci": 151.82,
+     "ch": 133.42,
+     "pc": 151.82
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "team": "Cincinnati Bengals"
+   },
+   {
+    "id": "d20261230-7",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Mega Lucario ex",
+    "set": "2025 Mega Evolution",
+    "num": "#179/132",
+    "v": 260.0,
+    "vol": 2026,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=SOWwA2Ck2KX4mXBnnCiytBZzOFETADbX0LMkTN4UYlFxxgI3eaJjxsucxQ4rz4hav6oqvrvFYGb6jmom98U3FCTb08z77q7YZzdw5qY-hz8pCeGwufSm4YocyH9QPbtk9p-OSrnQ17vXS3iIVkD8vRlhytRoqSp2UrA&c=3518289&a=3370.HaY04rnI-Z",
+    "f": [
+     "Atsushi Furusawa drew Mega Lucario mid-battle in a city of tall buildings. Its attack, Mega Brave, shares its Japanese name with the Japanese expansion where this Pokémon's card first came out.",
+     "Estimated at about 1 in every 1,010 packs. It grades well, though: PSA has given a 10 to roughly 15,300 copies, almost two out of every three it has seen.",
+     "Because so many are perfect, the 10 costs less than twice a raw copy. The gold Mega Lucario ex from the same set costs over twice as much in this grade."
+    ],
+    "src": [
+     [
+      "https://bulbapedia.bulbagarden.net/wiki/Mega_Lucario_ex_(Mega_Evolution_77)",
+      "https://cardcodex.com/pokemon/mega-evolution/mega-evolution-base/mega-lucario-ex-179-188-special-illustration-rare/"
+     ],
+     [
+      "https://cardcodex.com/pokemon/mega-evolution/mega-evolution-base/mega-lucario-ex-179-188-special-illustration-rare/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3518289",
+      "https://hobbycardindex.com/cards/3518290"
+     ]
+    ],
+    "hci": 3518289,
+    "hciUrl": "https://hobbycardindex.com/cards/3518289",
+    "comps": {
+     "hci": 260.0,
+     "ch": 260.43,
+     "pc": 259.99
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Special Illustration Rare"
+   },
+   {
+    "id": "d20261230-8",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Paige Bueckers",
+    "set": "2025 Panini Prizm WNBA",
+    "num": "#147",
+    "v": 51.01,
+    "vol": 1693,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=34-Lyn6_Le25_34dmOzJvN0Y0miJtgyXlRAjq_Pxzp8cayIc5ROZ5NdeStebbN1SKHnDZ-RFnl6IW6wVEe5D0kjE8wfmX0n6Sj2pPtIfYlwFmXFrJH3w10B3WN9ZWokriLzAmnCJqkpNay5Iy_SJnO9RQx-fkMWhkeo&c=2977823&a=3370.HaY04rnI-Z",
+    "f": [
+     "The No. 1 pick in 2025 won Rookie of the Year with 70 of 72 first-place votes. She scored 44 points in one August game, tying the WNBA rookie record.",
+     "This is the plain base version, and Bueckers appears twice in the 150-card base set, at #5 and #147. The scarce ones are the colored parallels, which run from 299 copies down to just one.",
+     "Caitlin Clark's base Prizm rookie in the same grade costs nearly five times as much. This one is closer to the price of a decent basketball."
+    ],
+    "src": [
+     [
+      "https://www.cbssports.com/wnba/news/paige-bueckers-named-wnba-rookie-of-the-year-as-wings-no-1-draft-pick-caps-impressive-season"
+     ],
+     [
+      "https://www.beckett.com/news/2025-panini-prizm-wnba-basketball-cards/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/2953049",
+      "https://hobbycardindex.com/cards/2953050"
+     ]
+    ],
+    "hci": 2977823,
+    "hciUrl": "https://hobbycardindex.com/cards/2977823",
+    "comps": {
+     "hci": 51.01,
+     "ch": 50.84,
+     "pc": 51.01
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "team": "Dallas Wings"
+   }
+  ]
  }
 };
