@@ -4101,5 +4101,315 @@ window.DAYS={
     "sub": "Leader Alternate Art"
    }
   ]
+ },
+ "2027-01-01": {
+  "asOf": "2027-01-01",
+  "cards": [
+   {
+    "id": "d20270101-1",
+    "g": "op",
+    "k": "One Piece",
+    "name": "Dracule Mihawk",
+    "set": "2022 Romance Dawn",
+    "num": "OP01-070",
+    "v": 260.62,
+    "vol": 185,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=gl97hy-8rxx8kptD-6RePR_WMtzjWB_e0NrwS1zVCDtgu7jpMfQ1xjyoOKv9U3ZmGxqwZme6vk1HbuhvpVHn8tLMFDpddi76WnrybZQSD9KOxmuuKQGKnS2zy8gs1TyVQFUOUXuMvJZWYgtUmslvoSc5Fx9_Oo8wM_FHROkpt1nlB-nWY90PFWGIPIUn4-AyRniiujlJ2liDJoq09_1qkigyeAUCqzJRl14&c=3886583&a=3370.HaY04rnI-Z",
+    "f": [
+     "The World's Strongest Swordsman, seated. Mihawk is the one who nearly cut Zoro down, then spared him and told him to grow strong and come find him.",
+     "An alternate art Super Rare from Romance Dawn, released in English in December 2022. Early copies say Place 1 Character. Bandai corrected the wording to up to 1, so the original text marks the earlier version.",
+     "The perfect grade does the heavy lifting: a raw copy costs about a tenth of this PSA 10. Think of a nice pair of sneakers plus dinner."
+    ],
+    "src": [
+     [
+      "https://www.looper.com/1388538/one-piece-dracule-mihawk-strongest-swordsman-world-guide"
+     ],
+     [
+      "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+      "https://samuraiswordtokyo.com/blogs/news/op-01-romance-dawn-best-cards-pull-rates",
+      "https://en.onepiece-cardgame.com/rules/errata_card/",
+      "https://onepiece.limitlesstcg.com/cards/OP01?display=list"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3886583"
+     ]
+    ],
+    "hci": 3886583,
+    "hciUrl": "https://hobbycardindex.com/cards/3886583",
+    "comps": {
+     "hci": 260.62,
+     "ch": 217.08,
+     "pc": 260.62
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Alternate Art"
+   },
+   {
+    "id": "d20270101-2",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Zapdos ex",
+    "set": "2023 Scarlet & Violet 151",
+    "num": "#202/165",
+    "v": 69.53,
+    "vol": 1593,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=fty_DQTQEcS7MN_uKSMbplWO5629mzVdUj51xPwv-XrwsBAT4HwzlQzytid1bdSc3Ttrv5I0u8aCwhW3WfKFNGVp5BXxviVwCRbJ7EUt5TddKyEVauEtpakil5RE1YuWZrpaUC2Q8EGDMgfKrAHhhqkKO8-I43Sw-sY&c=3528895&a=3370.HaY04rnI-Z",
+    "f": [
+     "Look behind Zapdos: Moltres and Articuno share the stormy sky, so you get all three birds on one card. Shiburingaru drew it for the 151 set in 2023.",
+     "A Special Illustration Rare, found in about 1 in 225 packs. PSA has graded more than 51,000 of them, and only about 28 in 100 came back as a perfect 10. This copy is ungraded.",
+     "A PSA 10 costs more than four times as much as this raw copy. Think of a new full-price video game."
+    ],
+    "src": [
+     [
+      "https://cardcodex.com/pokemon/scarlet-violet/151/zapdos-ex-202-165-special-illustration-rare/"
+     ],
+     [
+      "https://cardcodex.com/pokemon/scarlet-violet/151/zapdos-ex-202-165-special-illustration-rare/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3528895"
+     ]
+    ],
+    "hci": 3528895,
+    "hciUrl": "https://hobbycardindex.com/cards/3528895",
+    "comps": {
+     "hci": 69.53,
+     "ch": 71.61,
+     "pc": 69.53
+    },
+    "raw": "Near Mint",
+    "sub": "Special Illustration Rare"
+   },
+   {
+    "id": "d20270101-3",
+    "g": "mg",
+    "k": "Magic",
+    "name": "Cavern of Souls",
+    "set": "2012 Avacyn Restored",
+    "num": "#226/244",
+    "v": 47.5,
+    "vol": 166,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=cFAPcOW-iAuaODuMy-zLP71CPJhbqqbZrsLQceL_OgzoAqtOGd0kz2HY9ridsbp5TbdmZD36A6i-As9fQTSGIPWgdYjUxRtoxrsXKSxLMnAxAiKIxGtKG7rsERu5QceojuMjbZu_xyiicZ1XgWjpigJWglw5DNleZaCXs1e_SA7QCqfrxHN_21VDx-roHl3tz7HdRlvwLEYIjb5d2Y72b9JnaEtfG7tUb-k&c=3549038&a=3370.HaY04rnI-Z",
+    "f": [
+     "Name a creature type, and this land helps you cast those creatures in a way that can't be countered. Card Kingdom credits it with winning records in every tournament format where it is legal. Cliff Childs painted it.",
+     "This is the first printing, from Avacyn Restored in 2012, when it was a plain rare. Later sets such as Double Masters 2022 and The Lost Caverns of Ixalan brought it back as a mythic.",
+     "Reprints have kept it within reach: this is a regular ungraded copy, and the foil from the same set costs almost twice as much. Think of a full tank of gas."
+    ],
+    "src": [
+     [
+      "https://blog.cardkingdom.com/exploring-cavern-of-souls-reprint/",
+      "https://scryfall.com/card/avr/226/cavern-of-souls"
+     ],
+     [
+      "https://mtg.wtf/card/2x2/569"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3549038",
+      "https://hobbycardindex.com/cards/3549039"
+     ]
+    ],
+    "hci": 3549038,
+    "hciUrl": "https://hobbycardindex.com/cards/3549038",
+    "comps": {
+     "hci": 47.5,
+     "ch": 50.33,
+     "pc": 47.5
+    },
+    "raw": "Near Mint"
+   },
+   {
+    "id": "d20270101-4",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Juan Soto",
+    "set": "2018 Topps Update",
+    "num": "#US300",
+    "v": 42.36,
+    "vol": 1213,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=r9KMflKmtMr0Qqtxhdxbc4U_qDCyYIdU_FKGXPgTz6qPmmmAT1i1XtzPzt8u9xLMPhYpbSmVeBvOMLt7WzF_nbBJwHVuLAZngUs4rclGjg7_y5954fuIUVvHNj-mHMrfPJqYizSV-_hWY5wgSl7K17IwJqGV3MrTQow&c=1234801&a=3370.HaY04rnI-Z",
+    "f": [
+     "Soto was 19 and the youngest player in the majors when he debuted in May 2018, his rookie card year. He homered on the first pitch of his first start. In December 2024 the Mets gave him 15 years and $765 million.",
+     "A perfect 10 is normal for this card. PSA has handed out about 24,000 of them, which put it second among all cards for PSA 10s in a 2025 count.",
+     "Huge supply keeps a superstar cheap. Even in a PSA 10 it costs only about six times a raw copy, and a raw copy costs about what a sandwich does."
+    ],
+    "src": [
+     [
+      "https://www.mlb.com/nationals/news/juan-soto-homers-on-first-pitch-of-first-start-c277676100",
+      "https://en.wikipedia.org/wiki/Juan_Soto"
+     ],
+     [
+      "https://www.cllct.com/sports-collectibles/sports-cards/an-ode-to-10-10-the-10-cards-with-the-most-psa-10-grades",
+      "https://www.si.com/collectibles/inside-the-hobby/juan-soto-is-driving-a-free-agency-frenzy-just-like-his-record-breaking-rookie-card"
+     ],
+     [
+      "https://hobbycardindex.com/cards/1234801"
+     ]
+    ],
+    "hci": 1234801,
+    "hciUrl": "https://hobbycardindex.com/cards/1234801",
+    "comps": {
+     "hci": 42.36,
+     "ch": 42.21,
+     "pc": 42.36
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "team": "Washington Nationals"
+   },
+   {
+    "id": "d20270101-5",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Machamp",
+    "set": "1999 Base Set",
+    "num": "#8/102",
+    "v": 19.99,
+    "vol": 938,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=ddpuL-iAB0AJsVFT5UEsdzMdzB5blFkDo7XtEx2MTmfmpedYfk2Outrd1m8yb4YduN-Tb63_SGxtCByRANzgBti7pgPqINdI-ptEtzXdZjyauDMMR15k6R2-05TwMeB9PYUm_IjWMkofzDNTrddD3xs7rek0w1o-hhfQDZWMUNZzmdzwxy1dtamSRLAxJRMxaCAw5PQfl0RY2DgN-GnIorHy8d3CWbGRuIE&c=3470201&a=3370.HaY04rnI-Z",
+    "f": [
+     "You could not pull this from a Base Set booster pack. This holo Machamp was exclusive to the 2-Player Starter Set. Ken Sugimori drew it, flexing all four arms.",
+     "The 1st Edition stamp fools people here. Every Base Set holo Machamp has one, so it is no sign of a rare early print. PSA has graded about 35,000 of this version and only 429 earned a 10.",
+     "This copy is ungraded. A PSA 9 costs about 12 times more. Think of a large pizza."
+    ],
+    "src": [
+     [
+      "https://t206cards.com/checklists/pokemon-base-set/machamp",
+      "https://bulbapedia.bulbagarden.net/wiki/Machamp_(Base_Set_8)"
+     ],
+     [
+      "https://t206cards.com/checklists/pokemon-base-set/machamp"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3470201"
+     ]
+    ],
+    "hci": 3470201,
+    "hciUrl": "https://hobbycardindex.com/cards/3470201",
+    "comps": {
+     "hci": 20.91,
+     "ch": 18.89,
+     "pc": 19.99
+    },
+    "raw": "Near Mint",
+    "sub": "1st Edition"
+   },
+   {
+    "id": "d20270101-6",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Nolan Ryan",
+    "set": "1968 Topps",
+    "num": "#177",
+    "v": 6946.02,
+    "vol": 514,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=ceOajns-i7BCHOHwjsith8do7nylMvcjDRVCdPd9qOye8ELAdwiF6SJG__y3QmA20ph5QdzfVKR848XjGrwBb7IDRonOGN7UGbcACIO3_TpdDTujBJFGVLWVdzaT5nNzzQz-jQHeCgCkhzSfponRFMyPtnu_rNqNAa69Q0Jj&c=1059821&a=3370.HaY04rnI-Z",
+    "f": [
+     "Two young Mets share this rookie card: Nolan Ryan and Jerry Koosman. Ryan went on to pitch 27 seasons and still holds the all-time records for strikeouts, 5,714, and no-hitters, seven.",
+     "PSA has graded roughly 20,000 of them, but sharp ones are scarce because of poor centering and borders that fray. Fewer than 4 in 100 earned an 8, and only one copy has ever earned a 10.",
+     "One grade up, a PSA 8, costs more than twice as much. An ungraded copy costs about a seventh of this one. This PSA 7 is in decent used car territory."
+    ],
+    "src": [
+     [
+      "https://www.oldsportscards.com/nolan-ryan-rookie-card/",
+      "https://baseballhall.org/hof/ryan-nolan"
+     ],
+     [
+      "https://www.oldsportscards.com/nolan-ryan-rookie-card/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/1059821"
+     ]
+    ],
+    "hci": 1059821,
+    "hciUrl": "https://hobbycardindex.com/cards/1059821",
+    "comps": {
+     "hci": 6946.02,
+     "ch": 6028.05,
+     "pc": 6946.02
+    },
+    "grade": "PSA 7",
+    "gl": "NM",
+    "wide": 1,
+    "team": "New York Mets",
+    "sub": "Mets Rookie Stars"
+   },
+   {
+    "id": "d20270101-7",
+    "g": "pk",
+    "k": "Pokémon",
+    "name": "Mega Dragonite ex",
+    "set": "2026 Ascended Heroes",
+    "num": "#290/217",
+    "v": 760.0,
+    "vol": 2489,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=QZ3dG6ary6XBEjaB4X2EFkiZ0-f5c92nlnEIgTPH77tI648-JUpmh2pkSX4KohD8cm8Rrlab5aoONmXC8NSTRImGO3kq_QTUEB6nunadNm9hU5UdnBfauTsNoeMjJswtHYWlqz6a8Ta4_BodL-eUPJ-jBSvQShsR1KA&c=3468687&a=3370.HaY04rnI-Z",
+    "f": [
+     "Dragonite soars through a starry, candy-colored sky with ghostly Dragonite swirling around it. The artist is DOM, and the card arrived in January 2026 with the Ascended Heroes set.",
+     "A tough pull, at about 1 in 1,500 packs. Collectors have sent plenty to PSA anyway: about 14,300 graded so far, and close to 9,000 of those are 10s like this one.",
+     "A raw copy costs a bit less than half of this one, and so does a PSA 9. Think of a good new phone."
+    ],
+    "src": [
+     [
+      "https://cardcodex.com/pokemon/mega-evolution/ascended-heroes/mega-dragonite-ex-290-217-special-illustration-rare/"
+     ],
+     [
+      "https://cardcodex.com/pokemon/mega-evolution/ascended-heroes/mega-dragonite-ex-290-217-special-illustration-rare/"
+     ],
+     [
+      "https://hobbycardindex.com/cards/3468687"
+     ]
+    ],
+    "hci": 3468687,
+    "hciUrl": "https://hobbycardindex.com/cards/3468687",
+    "comps": {
+     "hci": 760.0,
+     "ch": 776.32,
+     "pc": 760.0
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "sub": "Special Illustration Rare"
+   },
+   {
+    "id": "d20270101-8",
+    "g": "sp",
+    "k": "Sports",
+    "name": "Jalen Brunson",
+    "set": "2018 Panini Prizm",
+    "num": "#250",
+    "v": 375.0,
+    "vol": 1492,
+    "img": "https://hobbycardindex.com/api/v1/images/proxy?i=EIrjItXFx35KVGKCKkjfvv6k5D5N6WqCm7UX6Hz27EQJL1m8YfEdCWvyvJcZk2JEtFZKWOswr3oR18S_jdCe8ChKJm_2TT5c2e_JElI_np67btvKSQ01egdazJsauCvLTG4oZ5L78WiWkEHdLGPxRJNzkz2Db9XUdmwQfDmB&c=2471470&a=3370.HaY04rnI-Z",
+    "f": [
+     "A rookie card in the wrong uniform. Dallas took Brunson 33rd in 2018. He left for New York in 2022 and in June 2026 won Finals MVP, with 45 points in the game that ended a 53-year Knicks title drought.",
+     "Surprisingly few perfect copies exist for a modern base card: Card Ladder counts just 634 in PSA 10. He was a second-round pick in the same Dallas draft class as Luka Doncic.",
+     "A perfect grade is nearly everything here. A PSA 9 costs less than a fifth of this one, and a raw copy costs about what a movie ticket does."
+    ],
+    "src": [
+     [
+      "https://www.nba.com/mavs/mavericks-select-guard-jalen-brunson-with-33rd-overall-pick",
+      "https://africa.espn.com/nba/story/_/id/49056933/knicks-brunson-seals-finals-mvp-honors-45-points-game-5"
+     ],
+     [
+      "https://cardladder.com/players/Jalen%20Brunson",
+      "https://bleacherreport.com/articles/2774277-jalen-brunson-taken-by-mavs-teams-up-with-2018-nba-draft-pick-luka-doncic"
+     ],
+     [
+      "https://hobbycardindex.com/cards/2471470"
+     ]
+    ],
+    "hci": 2471470,
+    "hciUrl": "https://hobbycardindex.com/cards/2471470",
+    "comps": {
+     "hci": 375.0,
+     "ch": 428.59,
+     "pc": 375.0
+    },
+    "grade": "PSA 10",
+    "gl": "Gem Mint",
+    "team": "Dallas Mavericks"
+   }
+  ]
  }
 };
